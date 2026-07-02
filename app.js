@@ -1,4 +1,4 @@
-const APP_VERSION = "18";
+const APP_VERSION = "19";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
@@ -11,6 +11,7 @@ const appState = {
   currentQuestion: null,
   answerLocked: false,
   audio: null,
+  autoPlayEnabled: false,
   nextQuestionTimer: null
 };
 
@@ -70,7 +71,8 @@ function loadEmbeddedMenuItems() {
   return window.BENTO_MENU_ITEMS.map((item) => ({ ...item }));
 }
 
-function startNewQuestion() {
+function startNewQuestion(options = {}) {
+  const shouldAutoPlay = Boolean(options.autoPlay);
   clearNextQuestionTimer();
   stopCurrentAudio();
   appState.answerLocked = false;
@@ -80,6 +82,10 @@ function startNewQuestion() {
   elements.nextButton.hidden = true;
   elements.playButton.disabled = false;
   setAudioStatus(CACHE_READY_MESSAGE);
+
+  if (shouldAutoPlay) {
+    playCurrentAudio();
+  }
 }
 
 function createRandomQuestion(menuItems) {
@@ -116,6 +122,7 @@ async function playCurrentAudio() {
   }
 
   try {
+    appState.autoPlayEnabled = true;
     appState.audio.currentTime = 0;
     await appState.audio.play();
   } catch (error) {
@@ -168,7 +175,9 @@ function handleChoice(selectedItem, selectedButton) {
     recordAnswerResult(appState.currentQuestion.answer.id, true);
     disableChoices();
     showCorrectResult();
-    appState.nextQuestionTimer = window.setTimeout(startNewQuestion, AUTO_NEXT_DELAY_MS);
+    appState.nextQuestionTimer = window.setTimeout(() => {
+      startNewQuestion({ autoPlay: appState.autoPlayEnabled });
+    }, AUTO_NEXT_DELAY_MS);
     return;
   }
 
