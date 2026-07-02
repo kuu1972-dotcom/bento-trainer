@@ -68,6 +68,14 @@ h1 {
   line-height: 1.6;
 }
 
+.version-label {
+  margin: 16px 2px 0;
+  color: rgba(115, 95, 85, 0.72);
+  font-size: 0.72rem;
+  line-height: 1;
+  text-align: right;
+}
+
 .trainer {
   display: grid;
   gap: 16px;

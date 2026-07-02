@@ -20,12 +20,14 @@ const elements = {
   nextButton: document.querySelector("#nextButton"),
   audioStatus: document.querySelector("#audioStatus"),
   offlineStatus: document.querySelector("#offlineStatus"),
+  versionLabel: document.querySelector("#versionLabel"),
   choices: document.querySelector("#choices")
 };
 
 document.addEventListener("DOMContentLoaded", initializeApp);
 
 async function initializeApp() {
+  renderVersionLabel();
   updateOfflineStatus("オフライン準備を確認中...");
   registerServiceWorker();
 
@@ -41,6 +43,14 @@ async function initializeApp() {
 
   elements.playButton.addEventListener("click", playCurrentAudio);
   elements.nextButton.addEventListener("click", startNewQuestion);
+}
+
+function renderVersionLabel() {
+  if (!elements.versionLabel) {
+    return;
+  }
+
+  elements.versionLabel.textContent = `v${APP_VERSION}`;
 }
 
 async function loadMenuItems() {
