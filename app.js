@@ -1,11 +1,13 @@
-const APP_VERSION = "17";
+const APP_VERSION = "18";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
 const AUTO_NEXT_DELAY_MS = 1200;
+const SCORE_STORAGE_KEY = "bentoTrainerScoresV1";
 
 const appState = {
   menuItems: [],
+  scores: {},
   currentQuestion: null,
   answerLocked: false,
   audio: null,
@@ -28,6 +30,7 @@ async function initializeApp() {
 
   try {
     appState.menuItems = await loadMenuItems();
+    appState.scores = loadScores();
     startNewQuestion();
   } catch (error) {
     setAudioStatus("データを読み込めませんでした。ファイル構成を確認してください。");
@@ -84,7 +87,7 @@ function createRandomQuestion(menuItems) {
     throw new Error(`商品データは${CHOICE_COUNT}件以上必要です。`);
   }
 
-  const answer = pickRandomItem(menuItems);
+  const answer = pickWeightedAnswer(menuItems);
   const wrongChoices = shuffleArray(menuItems.filter((item) => item.id !== answer.id))
     .slice(0, CHOICE_COUNT - 1);
 
@@ -162,12 +165,14 @@ function handleChoice(selectedItem, selectedButton) {
   selectedButton.classList.add(isCorrect ? "correct" : "incorrect");
 
   if (isCorrect) {
+    recordAnswerResult(appState.currentQuestion.answer.id, true);
     disableChoices();
     showCorrectResult();
     appState.nextQuestionTimer = window.setTimeout(startNewQuestion, AUTO_NEXT_DELAY_MS);
     return;
   }
 
+  recordAnswerResult(appState.currentQuestion.answer.id, false);
   selectedButton.disabled = true;
   appState.answerLocked = false;
   showIncorrectResult();
@@ -215,6 +220,71 @@ function clearNextQuestionTimer() {
 
 function pickRandomItem(items) {
   return items[Math.floor(Math.random() * items.length)];
+}
+
+function pickWeightedAnswer(menuItems) {
+  const weightedItems = menuItems.map((item) => ({
+    item,
+    weight: calculateQuestionWeight(item.id)
+  }));
+  const totalWeight = weightedItems.reduce((sum, entry) => sum + entry.weight, 0);
+  let randomPoint = Math.random() * totalWeight;
+
+  for (const entry of weightedItems) {
+    randomPoint -= entry.weight;
+
+    if (randomPoint <= 0) {
+      return entry.item;
+    }
+  }
+
+  return pickRandomItem(menuItems);
+}
+
+function calculateQuestionWeight(itemId) {
+  const score = getScore(itemId);
+  const weakPointBonus = (score.incorrect * 3) / (score.correct + 1);
+
+  return Math.max(1, 1 + weakPointBonus);
+}
+
+function recordAnswerResult(itemId, isCorrect) {
+  const score = getScore(itemId);
+  const nextScore = {
+    correct: score.correct + (isCorrect ? 1 : 0),
+    incorrect: score.incorrect + (isCorrect ? 0 : 1)
+  };
+
+  appState.scores[itemId] = nextScore;
+  saveScores(appState.scores);
+}
+
+function getScore(itemId) {
+  const score = appState.scores[itemId] || {};
+
+  return {
+    correct: Number(score.correct) || 0,
+    incorrect: Number(score.incorrect) || 0
+  };
+}
+
+function loadScores() {
+  try {
+    const savedScores = localStorage.getItem(SCORE_STORAGE_KEY);
+
+    return savedScores ? JSON.parse(savedScores) : {};
+  } catch (error) {
+    console.warn("score load failed", error);
+    return {};
+  }
+}
+
+function saveScores(scores) {
+  try {
+    localStorage.setItem(SCORE_STORAGE_KEY, JSON.stringify(scores));
+  } catch (error) {
+    console.warn("score save failed", error);
+  }
 }
 
 function shuffleArray(items) {
