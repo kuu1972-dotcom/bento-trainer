@@ -1,4 +1,4 @@
-const APP_VERSION = "16";
+const APP_VERSION = "17";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
@@ -17,8 +17,7 @@ const elements = {
   nextButton: document.querySelector("#nextButton"),
   audioStatus: document.querySelector("#audioStatus"),
   offlineStatus: document.querySelector("#offlineStatus"),
-  choices: document.querySelector("#choices"),
-  result: document.querySelector("#result")
+  choices: document.querySelector("#choices")
 };
 
 document.addEventListener("DOMContentLoaded", initializeApp);
@@ -75,7 +74,6 @@ function startNewQuestion() {
   appState.currentQuestion = createRandomQuestion(appState.menuItems);
   prepareAudio(appState.currentQuestion.answer);
   renderChoices(appState.currentQuestion.choices);
-  elements.result.innerHTML = "";
   elements.nextButton.hidden = true;
   elements.playButton.disabled = false;
   setAudioStatus(CACHE_READY_MESSAGE);
@@ -184,13 +182,11 @@ function disableChoices() {
 }
 
 function showCorrectResult() {
-  elements.result.innerHTML = "⭕ 正解！";
   elements.nextButton.hidden = true;
   setAudioStatus("正解です。次の問題へ進みます。");
 }
 
 function showIncorrectResult() {
-  elements.result.innerHTML = "❌ 不正解。もう一度聞いてください。";
   elements.nextButton.hidden = true;
   setAudioStatus("不正解です。音声をもう一度再生します。");
 }
