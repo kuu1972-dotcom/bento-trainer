@@ -166,12 +166,40 @@ h1 {
   cursor: default;
 }
 
+.choice-image-wrap {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 88px;
+}
+
 .choice-image {
   width: 88px;
   height: 88px;
   border-radius: 8px;
   object-fit: cover;
   background: linear-gradient(135deg, #f8d980, #fff1c9);
+}
+
+.choice-card.correct .choice-image-wrap::after,
+.choice-card.incorrect .choice-image-wrap::after {
+  position: absolute;
+  inset: -8px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.choice-card.correct .choice-image-wrap::after {
+  content: "⭕";
+}
+
+.choice-card.incorrect .choice-image-wrap::after {
+  content: "❌";
 }
 
 .choice-name {
@@ -231,6 +259,16 @@ h1 {
   .choice-image {
     width: 66px;
     height: 66px;
+  }
+
+  .choice-image-wrap {
+    width: 66px;
+    height: 66px;
+  }
+
+  .choice-card.correct .choice-image-wrap::after,
+  .choice-card.incorrect .choice-image-wrap::after {
+    font-size: 2.35rem;
   }
 
   .choice-name {

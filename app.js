@@ -1,13 +1,15 @@
-const APP_VERSION = "15";
+const APP_VERSION = "16";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
+const AUTO_NEXT_DELAY_MS = 1200;
 
 const appState = {
   menuItems: [],
   currentQuestion: null,
   answerLocked: false,
-  audio: null
+  audio: null,
+  nextQuestionTimer: null
 };
 
 const elements = {
@@ -67,6 +69,7 @@ function loadEmbeddedMenuItems() {
 }
 
 function startNewQuestion() {
+  clearNextQuestionTimer();
   stopCurrentAudio();
   appState.answerLocked = false;
   appState.currentQuestion = createRandomQuestion(appState.menuItems);
@@ -137,11 +140,15 @@ function renderChoices(choices) {
     image.loading = "eager";
     image.addEventListener("error", () => useImageFallback(image));
 
+    const imageWrap = document.createElement("span");
+    imageWrap.className = "choice-image-wrap";
+    imageWrap.appendChild(image);
+
     const name = document.createElement("span");
     name.className = "choice-name";
     name.textContent = item.name;
 
-    button.append(image, name);
+    button.append(imageWrap, name);
     elements.choices.appendChild(button);
   });
 }
@@ -155,19 +162,18 @@ function handleChoice(selectedItem, selectedButton) {
   const isCorrect = selectedItem.id === appState.currentQuestion.answer.id;
 
   selectedButton.classList.add(isCorrect ? "correct" : "incorrect");
-  markCorrectChoice();
-  disableChoices();
-  showResult(isCorrect);
-}
 
-function markCorrectChoice() {
-  const correctButton = elements.choices.querySelector(
-    `[data-item-id="${appState.currentQuestion.answer.id}"]`
-  );
-
-  if (correctButton) {
-    correctButton.classList.add("correct");
+  if (isCorrect) {
+    disableChoices();
+    showCorrectResult();
+    appState.nextQuestionTimer = window.setTimeout(startNewQuestion, AUTO_NEXT_DELAY_MS);
+    return;
   }
+
+  selectedButton.disabled = true;
+  appState.answerLocked = false;
+  showIncorrectResult();
+  playCurrentAudio();
 }
 
 function disableChoices() {
@@ -177,11 +183,16 @@ function disableChoices() {
   });
 }
 
-function showResult(isCorrect) {
-  const answerName = appState.currentQuestion.answer.name;
-  const resultText = isCorrect ? "⭕ 正解！" : "❌ 不正解";
-  elements.result.innerHTML = `${resultText}<br>正解：${answerName}`;
-  elements.nextButton.hidden = false;
+function showCorrectResult() {
+  elements.result.innerHTML = "⭕ 正解！";
+  elements.nextButton.hidden = true;
+  setAudioStatus("正解です。次の問題へ進みます。");
+}
+
+function showIncorrectResult() {
+  elements.result.innerHTML = "❌ 不正解。もう一度聞いてください。";
+  elements.nextButton.hidden = true;
+  setAudioStatus("不正解です。音声をもう一度再生します。");
 }
 
 function setAudioStatus(message) {
@@ -195,6 +206,15 @@ function stopCurrentAudio() {
 
   appState.audio.pause();
   appState.audio.currentTime = 0;
+}
+
+function clearNextQuestionTimer() {
+  if (!appState.nextQuestionTimer) {
+    return;
+  }
+
+  window.clearTimeout(appState.nextQuestionTimer);
+  appState.nextQuestionTimer = null;
 }
 
 function pickRandomItem(items) {
