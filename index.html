@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#d9271c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Bento Trainer">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Bento Trainer</title>
+    <link rel="icon" href="images/icon-192.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <p class="brand">Bento Trainer</p>
+        <h1>🍱 聞き取りトレーニング</h1>
+        <p class="subtitle">音声を聞いて、注文されたお弁当を選んでください。</p>
+      </header>
+
+      <section class="trainer" aria-labelledby="question-title">
+        <div class="audio-panel">
+          <p id="question-title" class="question-label">注文音声</p>
+          <button id="playButton" class="play-button" type="button">
+            <span aria-hidden="true">🔊</span>
+            音声を再生
+          </button>
+          <p id="audioStatus" class="status-text" role="status">準備中...</p>
+          <p id="offlineStatus" class="offline-status" role="status">オフライン準備を確認中...</p>
+        </div>
+
+        <div id="choices" class="choice-grid" aria-label="商品を選択"></div>
+
+        <div id="result" class="result-box" role="status" aria-live="polite"></div>
+        <button id="nextButton" class="next-button" type="button" hidden>次の問題</button>
+      </section>
+    </main>
+
+    <script src="data/menu-data.js?v=15"></script>
+    <script src="app.js?v=15"></script>
+  </body>
+</html>

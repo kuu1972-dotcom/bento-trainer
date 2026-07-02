@@ -1,0 +1,264 @@
+const APP_VERSION = "15";
+const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
+const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
+const CHOICE_COUNT = 3;
+
+const appState = {
+  menuItems: [],
+  currentQuestion: null,
+  answerLocked: false,
+  audio: null
+};
+
+const elements = {
+  playButton: document.querySelector("#playButton"),
+  nextButton: document.querySelector("#nextButton"),
+  audioStatus: document.querySelector("#audioStatus"),
+  offlineStatus: document.querySelector("#offlineStatus"),
+  choices: document.querySelector("#choices"),
+  result: document.querySelector("#result")
+};
+
+document.addEventListener("DOMContentLoaded", initializeApp);
+
+async function initializeApp() {
+  updateOfflineStatus("オフライン準備を確認中...");
+  registerServiceWorker();
+
+  try {
+    appState.menuItems = await loadMenuItems();
+    startNewQuestion();
+  } catch (error) {
+    setAudioStatus("データを読み込めませんでした。ファイル構成を確認してください。");
+    elements.playButton.disabled = true;
+    console.error(error);
+  }
+
+  elements.playButton.addEventListener("click", playCurrentAudio);
+  elements.nextButton.addEventListener("click", startNewQuestion);
+}
+
+async function loadMenuItems() {
+  if (window.location.protocol === "file:") {
+    return loadEmbeddedMenuItems();
+  }
+
+  try {
+    const response = await fetch(MENU_DATA_PATH, { cache: "no-cache" });
+
+    if (!response.ok) {
+      throw new Error(`menu.json load failed: ${response.status}`);
+    }
+
+    return response.json();
+  } catch (error) {
+    console.warn("menu.json fetch failed. embedded menu data will be used.", error);
+    return loadEmbeddedMenuItems();
+  }
+}
+
+function loadEmbeddedMenuItems() {
+  if (!Array.isArray(window.BENTO_MENU_ITEMS)) {
+    throw new Error("embedded menu data is not available.");
+  }
+
+  // 配列を複製して、今後アプリ側で加工しても元データを壊さないようにする。
+  return window.BENTO_MENU_ITEMS.map((item) => ({ ...item }));
+}
+
+function startNewQuestion() {
+  stopCurrentAudio();
+  appState.answerLocked = false;
+  appState.currentQuestion = createRandomQuestion(appState.menuItems);
+  prepareAudio(appState.currentQuestion.answer);
+  renderChoices(appState.currentQuestion.choices);
+  elements.result.innerHTML = "";
+  elements.nextButton.hidden = true;
+  elements.playButton.disabled = false;
+  setAudioStatus(CACHE_READY_MESSAGE);
+}
+
+function createRandomQuestion(menuItems) {
+  if (menuItems.length < CHOICE_COUNT) {
+    throw new Error(`商品データは${CHOICE_COUNT}件以上必要です。`);
+  }
+
+  const answer = pickRandomItem(menuItems);
+  const wrongChoices = shuffleArray(menuItems.filter((item) => item.id !== answer.id))
+    .slice(0, CHOICE_COUNT - 1);
+
+  return {
+    answer,
+    choices: shuffleArray([answer, ...wrongChoices])
+  };
+}
+
+function prepareAudio(answerItem) {
+  const voicePath = pickRandomItem(answerItem.voices);
+  const audioSource = `${voicePath}?v=${APP_VERSION}`;
+  appState.audio = new Audio(audioSource);
+  appState.audio.preload = "auto";
+
+  appState.audio.addEventListener("play", () => setAudioStatus("再生中..."));
+  appState.audio.addEventListener("ended", () => setAudioStatus(CACHE_READY_MESSAGE));
+  appState.audio.addEventListener("error", () => {
+    setAudioStatus("音声を再生できません。sounds/ の音声ファイルを確認してください。");
+  });
+}
+
+async function playCurrentAudio() {
+  if (!appState.audio) {
+    return;
+  }
+
+  try {
+    appState.audio.currentTime = 0;
+    await appState.audio.play();
+  } catch (error) {
+    setAudioStatus("iPhoneではボタンをもう一度押すと再生できる場合があります。");
+    console.error(error);
+  }
+}
+
+function renderChoices(choices) {
+  elements.choices.innerHTML = "";
+
+  choices.forEach((item) => {
+    const button = document.createElement("button");
+    button.className = "choice-card";
+    button.type = "button";
+    button.dataset.itemId = item.id;
+    button.addEventListener("click", () => handleChoice(item, button));
+
+    const image = document.createElement("img");
+    image.className = "choice-image";
+    image.src = item.image;
+    image.alt = item.name;
+    image.loading = "eager";
+    image.addEventListener("error", () => useImageFallback(image));
+
+    const name = document.createElement("span");
+    name.className = "choice-name";
+    name.textContent = item.name;
+
+    button.append(image, name);
+    elements.choices.appendChild(button);
+  });
+}
+
+function handleChoice(selectedItem, selectedButton) {
+  if (appState.answerLocked) {
+    return;
+  }
+
+  appState.answerLocked = true;
+  const isCorrect = selectedItem.id === appState.currentQuestion.answer.id;
+
+  selectedButton.classList.add(isCorrect ? "correct" : "incorrect");
+  markCorrectChoice();
+  disableChoices();
+  showResult(isCorrect);
+}
+
+function markCorrectChoice() {
+  const correctButton = elements.choices.querySelector(
+    `[data-item-id="${appState.currentQuestion.answer.id}"]`
+  );
+
+  if (correctButton) {
+    correctButton.classList.add("correct");
+  }
+}
+
+function disableChoices() {
+  const choiceButtons = elements.choices.querySelectorAll(".choice-card");
+  choiceButtons.forEach((button) => {
+    button.disabled = true;
+  });
+}
+
+function showResult(isCorrect) {
+  const answerName = appState.currentQuestion.answer.name;
+  const resultText = isCorrect ? "⭕ 正解！" : "❌ 不正解";
+  elements.result.innerHTML = `${resultText}<br>正解：${answerName}`;
+  elements.nextButton.hidden = false;
+}
+
+function setAudioStatus(message) {
+  elements.audioStatus.textContent = message;
+}
+
+function stopCurrentAudio() {
+  if (!appState.audio) {
+    return;
+  }
+
+  appState.audio.pause();
+  appState.audio.currentTime = 0;
+}
+
+function pickRandomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function shuffleArray(items) {
+  return [...items].sort(() => Math.random() - 0.5);
+}
+
+function useImageFallback(image) {
+  image.src = createFallbackImage(image.alt);
+}
+
+function createFallbackImage(label) {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176">
+      <rect width="176" height="176" rx="14" fill="#fff1c9"/>
+      <rect x="28" y="42" width="120" height="74" rx="18" fill="#f4b23f"/>
+      <rect x="42" y="56" width="92" height="46" rx="12" fill="#fffdf7"/>
+      <text x="88" y="140" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2a1b16">${escapeSvgText(label)}</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function escapeSvgText(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    updateOfflineStatus("このブラウザではオフライン保存を使えません。");
+    return;
+  }
+
+  if (!["http:", "https:"].includes(window.location.protocol)) {
+    updateOfflineStatus("直接起動中です。Macではこのまま使えます。");
+    return;
+  }
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("service-worker.js")
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => {
+        updateOfflineStatus("ホーム画面に追加するとPCなしで使えます。");
+      })
+      .catch((error) => {
+        updateOfflineStatus("オフライン保存の準備に失敗しました。通信環境を確認してください。");
+        console.error("service worker registration failed", error);
+      });
+  });
+}
+
+function updateOfflineStatus(message) {
+  if (!elements.offlineStatus) {
+    return;
+  }
+
+  elements.offlineStatus.textContent = message;
+}
