@@ -154,9 +154,9 @@ h1 {
 
 .choice-card {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 128px minmax(0, 1fr);
   align-items: center;
-  min-height: 104px;
+  min-height: 136px;
   padding: 10px;
   border: 2px solid transparent;
   border-radius: 8px;
@@ -189,13 +189,13 @@ h1 {
 .choice-image-wrap {
   position: relative;
   display: block;
-  width: 88px;
-  height: 88px;
+  width: 120px;
+  height: 120px;
 }
 
 .choice-image {
-  width: 88px;
-  height: 88px;
+  width: 120px;
+  height: 120px;
   border-radius: 8px;
   object-fit: cover;
   background: linear-gradient(135deg, #f8d980, #fff1c9);
@@ -256,18 +256,18 @@ h1 {
   }
 
   .choice-card {
-    grid-template-columns: 76px minmax(0, 1fr);
-    min-height: 92px;
+    grid-template-columns: 100px minmax(0, 1fr);
+    min-height: 112px;
   }
 
   .choice-image {
-    width: 66px;
-    height: 66px;
+    width: 92px;
+    height: 92px;
   }
 
   .choice-image-wrap {
-    width: 66px;
-    height: 66px;
+    width: 92px;
+    height: 92px;
   }
 
   .choice-card.correct .choice-image-wrap::after,
