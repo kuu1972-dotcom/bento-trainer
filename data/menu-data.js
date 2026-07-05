@@ -171,34 +171,6 @@ window.BENTO_MENU_ITEMS = [
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1802"
   },
   {
-    "id": "hm_1781",
-    "name": "麻辣湯弁当",
-    "image": "images/hm_1781.jpg",
-    "voices": [
-      "sounds/hm_1781.wav",
-      "sounds/hm_1781_order.wav"
-    ],
-    "aliases": [
-      "麻辣湯弁当"
-    ],
-    "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1781"
-  },
-  {
-    "id": "hm_1782",
-    "name": "チーズ麻辣湯弁当",
-    "image": "images/hm_1782.jpg",
-    "voices": [
-      "sounds/hm_1782.wav",
-      "sounds/hm_1782_order.wav"
-    ],
-    "aliases": [
-      "チーズ麻辣湯弁当"
-    ],
-    "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1782"
-  },
-  {
     "id": "hm_1741",
     "name": "おろしかつめし（丼タイプ）",
     "image": "images/hm_1741.jpg",
@@ -1288,32 +1260,6 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1815"
-  },
-  {
-    "id": "hm_1783",
-    "name": "麻辣湯　おかずのみ",
-    "image": "images/hm_1783.jpg",
-    "voices": [
-      "sounds/hm_1783.wav"
-    ],
-    "aliases": [
-      "麻辣湯　おかずのみ"
-    ],
-    "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1783"
-  },
-  {
-    "id": "hm_1784",
-    "name": "チーズ麻辣湯　おかずのみ",
-    "image": "images/hm_1784.jpg",
-    "voices": [
-      "sounds/hm_1784.wav"
-    ],
-    "aliases": [
-      "チーズ麻辣湯　おかずのみ"
-    ],
-    "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1784"
   },
   {
     "id": "hm_1743",

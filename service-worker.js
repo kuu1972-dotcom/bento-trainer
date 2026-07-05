@@ -1,4 +1,4 @@
-const CACHE_NAME = "bento-trainer-v20";
+const CACHE_NAME = "bento-trainer-v20-1";
 
 const CACHE_FILES = [
   "./",
@@ -45,12 +45,6 @@ const CACHE_FILES = [
   "./images/hm_1802.jpg",
   "./sounds/hm_1802.wav",
   "./sounds/hm_1802_order.wav",
-  "./images/hm_1781.jpg",
-  "./sounds/hm_1781.wav",
-  "./sounds/hm_1781_order.wav",
-  "./images/hm_1782.jpg",
-  "./sounds/hm_1782.wav",
-  "./sounds/hm_1782_order.wav",
   "./images/hm_1741.jpg",
   "./sounds/hm_1741.wav",
   "./sounds/hm_1741_order.wav",
@@ -224,10 +218,6 @@ const CACHE_FILES = [
   "./sounds/hm_1812.wav",
   "./images/hm_1815.jpg",
   "./sounds/hm_1815.wav",
-  "./images/hm_1783.jpg",
-  "./sounds/hm_1783.wav",
-  "./images/hm_1784.jpg",
-  "./sounds/hm_1784.wav",
   "./images/hm_1743.jpg",
   "./sounds/hm_1743.wav",
   "./images/hm_1483.jpg",
