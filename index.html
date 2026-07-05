@@ -17,11 +17,30 @@
     <main class="app-shell">
       <header class="app-header">
         <p class="brand">Bento Trainer</p>
-        <h1>🍱 聞き取りトレーニング</h1>
-        <p class="subtitle">音声を聞いて、注文されたお弁当を選んでください。</p>
+        <h1>🍱 Bento Trainer</h1>
+        <p class="subtitle">音・漢字・画像をつなげて、レジの商品選択を練習します。</p>
       </header>
 
+      <nav class="mode-switcher" aria-label="トレーニングモード">
+        <button class="mode-button active" type="button" data-mode="listening">聞き取りモード</button>
+        <button class="mode-button" type="button" data-mode="kanji">漢字認識モード</button>
+        <button class="mode-button" type="button" data-mode="flash">フラッシュ認識モード</button>
+      </nav>
+
       <section class="trainer" aria-labelledby="question-title">
+        <div id="promptPanel" class="prompt-panel" hidden>
+          <p id="promptLabel" class="question-label">商品名</p>
+          <p id="promptTitle" class="prompt-title"></p>
+          <p id="promptKana" class="prompt-kana"></p>
+        </div>
+
+        <div id="flashControls" class="flash-controls" hidden>
+          <span class="flash-label">表示時間</span>
+          <button class="flash-button" type="button" data-flash-duration="1500">やさしい</button>
+          <button class="flash-button active" type="button" data-flash-duration="800">ふつう</button>
+          <button class="flash-button" type="button" data-flash-duration="400">むずかしい</button>
+        </div>
+
         <div class="audio-panel">
           <p id="question-title" class="question-label">注文音声</p>
           <button id="playButton" class="play-button" type="button">
@@ -39,7 +58,7 @@
       <p id="versionLabel" class="version-label" aria-label="現在のバージョン"></p>
     </main>
 
-    <script src="data/menu-data.js?v=20"></script>
-    <script src="app.js?v=20"></script>
+    <script src="data/menu-data.js?v=21"></script>
+    <script src="app.js?v=21"></script>
   </body>
 </html>

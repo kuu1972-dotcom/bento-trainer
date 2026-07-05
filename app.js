@@ -1,23 +1,42 @@
-const APP_VERSION = "20";
+const APP_VERSION = "21";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
 const AUTO_NEXT_DELAY_MS = 1200;
 const SCORE_STORAGE_KEY = "bentoTrainerScoresV1";
+const MVP_ITEM_IDS = ["chicken_nanban", "karaage", "nori"];
+const MODE_LABELS = {
+  listening: "注文音声",
+  kanji: "商品名",
+  flash: "フラッシュ"
+};
 
 const appState = {
   menuItems: [],
+  trainingItems: [],
   scores: {},
+  currentMode: "listening",
   currentQuestion: null,
   answerLocked: false,
   audio: null,
   autoPlayEnabled: false,
+  flashDuration: 800,
+  flashTimer: null,
   nextQuestionTimer: null
 };
 
 const elements = {
+  modeButtons: document.querySelectorAll(".mode-button"),
+  flashButtons: document.querySelectorAll(".flash-button"),
+  flashControls: document.querySelector("#flashControls"),
+  questionTitle: document.querySelector("#question-title"),
+  promptPanel: document.querySelector("#promptPanel"),
+  promptLabel: document.querySelector("#promptLabel"),
+  promptTitle: document.querySelector("#promptTitle"),
+  promptKana: document.querySelector("#promptKana"),
   playButton: document.querySelector("#playButton"),
   nextButton: document.querySelector("#nextButton"),
+  audioPanel: document.querySelector(".audio-panel"),
   audioStatus: document.querySelector("#audioStatus"),
   offlineStatus: document.querySelector("#offlineStatus"),
   versionLabel: document.querySelector("#versionLabel"),
@@ -33,6 +52,7 @@ async function initializeApp() {
 
   try {
     appState.menuItems = await loadMenuItems();
+    appState.trainingItems = getMvpTrainingItems(appState.menuItems);
     appState.scores = loadScores();
     startNewQuestion();
   } catch (error) {
@@ -42,15 +62,19 @@ async function initializeApp() {
   }
 
   elements.playButton.addEventListener("click", playCurrentAudio);
-  elements.nextButton.addEventListener("click", startNewQuestion);
+  elements.nextButton.addEventListener("click", () => startNewQuestion());
+  elements.modeButtons.forEach((button) => {
+    button.addEventListener("click", () => changeMode(button.dataset.mode));
+  });
+  elements.flashButtons.forEach((button) => {
+    button.addEventListener("click", () => changeFlashDuration(button));
+  });
 }
 
 function renderVersionLabel() {
-  if (!elements.versionLabel) {
-    return;
+  if (elements.versionLabel) {
+    elements.versionLabel.textContent = `v${APP_VERSION}`;
   }
-
-  elements.versionLabel.textContent = `v${APP_VERSION}`;
 }
 
 async function loadMenuItems() {
@@ -77,23 +101,67 @@ function loadEmbeddedMenuItems() {
     throw new Error("embedded menu data is not available.");
   }
 
-  // 配列を複製して、今後アプリ側で加工しても元データを壊さないようにする。
   return window.BENTO_MENU_ITEMS.map((item) => ({ ...item }));
+}
+
+function getMvpTrainingItems(menuItems) {
+  const flashReadyItems = menuItems.filter((item) =>
+    item.kana && Array.isArray(item.highlight) && item.highlight.length > 0
+  );
+
+  if (flashReadyItems.length >= CHOICE_COUNT) {
+    return flashReadyItems;
+  }
+
+  const mvpItems = MVP_ITEM_IDS
+    .map((id) => menuItems.find((item) => item.id === id))
+    .filter(Boolean);
+
+  if (mvpItems.length >= CHOICE_COUNT) {
+    return mvpItems;
+  }
+
+  return menuItems.slice(0, CHOICE_COUNT);
+}
+
+function changeMode(mode) {
+  if (!MODE_LABELS[mode] || appState.currentMode === mode) {
+    return;
+  }
+
+  appState.currentMode = mode;
+  appState.autoPlayEnabled = false;
+  elements.modeButtons.forEach((button) => {
+    button.classList.toggle("active", button.dataset.mode === mode);
+  });
+  startNewQuestion();
+}
+
+function changeFlashDuration(selectedButton) {
+  appState.flashDuration = Number(selectedButton.dataset.flashDuration) || 800;
+  elements.flashButtons.forEach((button) => {
+    button.classList.toggle("active", button === selectedButton);
+  });
+
+  if (appState.currentMode === "flash") {
+    startNewQuestion();
+  }
 }
 
 function startNewQuestion(options = {}) {
   const shouldAutoPlay = Boolean(options.autoPlay);
   clearNextQuestionTimer();
+  clearFlashTimer();
   stopCurrentAudio();
   appState.answerLocked = false;
-  appState.currentQuestion = createRandomQuestion(appState.menuItems);
+  appState.currentQuestion = createRandomQuestion(appState.trainingItems);
   prepareAudio(appState.currentQuestion.answer);
+  renderModeView();
   renderChoices(appState.currentQuestion.choices);
   elements.nextButton.hidden = true;
   elements.playButton.disabled = false;
-  setAudioStatus(CACHE_READY_MESSAGE);
 
-  if (shouldAutoPlay) {
+  if (shouldAutoPlay && appState.currentMode === "listening") {
     playCurrentAudio();
   }
 }
@@ -103,7 +171,8 @@ function createRandomQuestion(menuItems) {
     throw new Error(`商品データは${CHOICE_COUNT}件以上必要です。`);
   }
 
-  const answer = pickWeightedAnswer(menuItems);
+  const candidates = getAnswerCandidates(menuItems);
+  const answer = pickWeightedAnswer(candidates);
   const wrongChoices = shuffleArray(menuItems.filter((item) => item.id !== answer.id))
     .slice(0, CHOICE_COUNT - 1);
 
@@ -113,14 +182,93 @@ function createRandomQuestion(menuItems) {
   };
 }
 
+function getAnswerCandidates(menuItems) {
+  if (appState.currentMode !== "listening") {
+    return menuItems;
+  }
+
+  const itemsWithVoices = menuItems.filter((item) => item.voices && item.voices.length > 0);
+
+  return itemsWithVoices.length > 0 ? itemsWithVoices : menuItems;
+}
+
+function renderModeView() {
+  elements.promptLabel.textContent = MODE_LABELS[appState.currentMode];
+  elements.questionTitle.textContent = appState.currentMode === "listening" ? "注文音声" : "判定";
+  elements.audioPanel.hidden = false;
+  elements.playButton.hidden = appState.currentMode !== "listening";
+  elements.promptPanel.hidden = appState.currentMode === "listening";
+  elements.flashControls.hidden = appState.currentMode !== "flash";
+  elements.choices.hidden = false;
+
+  if (appState.currentMode === "listening") {
+    setAudioStatus(CACHE_READY_MESSAGE);
+    return;
+  }
+
+  renderPrompt(appState.currentQuestion.answer);
+
+  if (appState.currentMode === "kanji") {
+    setAudioStatus("商品名を見て、正しい画像を選んでください。");
+    return;
+  }
+
+  startFlashPrompt();
+}
+
+function renderPrompt(item) {
+  elements.promptTitle.innerHTML = renderHighlightedName(item);
+  elements.promptTitle.classList.remove("hidden-text");
+  elements.promptKana.textContent = item.kana || item.reading || "";
+  elements.promptKana.hidden = appState.currentMode === "flash";
+}
+
+function startFlashPrompt() {
+  elements.choices.hidden = true;
+  elements.promptKana.hidden = true;
+  setAudioStatus("商品名を覚えてください。");
+  appState.flashTimer = window.setTimeout(() => {
+    elements.promptTitle.classList.add("hidden-text");
+    elements.choices.hidden = false;
+    setAudioStatus("覚えた商品を選んでください。");
+  }, appState.flashDuration);
+}
+
+function renderHighlightedName(item) {
+  const highlights = item.highlight || [];
+
+  if (highlights.length === 0) {
+    return escapeHtml(item.name);
+  }
+
+  let html = escapeHtml(item.name);
+  highlights.forEach((word) => {
+    html = html.replaceAll(
+      escapeHtml(word),
+      `<span class="kanji-highlight">${escapeHtml(word)}</span>`
+    );
+  });
+
+  return html;
+}
+
 function prepareAudio(answerItem) {
-  const voicePath = pickRandomItem(answerItem.voices);
+  const voices = answerItem.voices || [];
+
+  if (voices.length === 0) {
+    appState.audio = null;
+    return;
+  }
+
+  const voicePath = pickRandomItem(voices);
   const audioSource = `${voicePath}?v=${APP_VERSION}`;
   appState.audio = new Audio(audioSource);
   appState.audio.preload = "auto";
 
   appState.audio.addEventListener("play", () => setAudioStatus("再生中..."));
-  appState.audio.addEventListener("ended", () => setAudioStatus(CACHE_READY_MESSAGE));
+  appState.audio.addEventListener("ended", () => {
+    setAudioStatus(appState.currentMode === "listening" ? CACHE_READY_MESSAGE : "画像を選んでください。");
+  });
   appState.audio.addEventListener("error", () => {
     setAudioStatus("音声を再生できません。sounds/ の音声ファイルを確認してください。");
   });
@@ -128,6 +276,7 @@ function prepareAudio(answerItem) {
 
 async function playCurrentAudio() {
   if (!appState.audio) {
+    setAudioStatus("この問題には音声がありません。画像を選んでください。");
     return;
   }
 
@@ -176,12 +325,11 @@ function handleChoice(selectedItem, selectedButton) {
     return;
   }
 
-  appState.answerLocked = true;
   const isCorrect = selectedItem.id === appState.currentQuestion.answer.id;
-
   selectedButton.classList.add(isCorrect ? "correct" : "incorrect");
 
   if (isCorrect) {
+    appState.answerLocked = true;
     recordAnswerResult(appState.currentQuestion.answer.id, true);
     disableChoices();
     showCorrectResult();
@@ -193,9 +341,11 @@ function handleChoice(selectedItem, selectedButton) {
 
   recordAnswerResult(appState.currentQuestion.answer.id, false);
   selectedButton.disabled = true;
-  appState.answerLocked = false;
   showIncorrectResult();
-  playCurrentAudio();
+
+  if (appState.currentMode === "listening") {
+    playCurrentAudio();
+  }
 }
 
 function disableChoices() {
@@ -211,8 +361,14 @@ function showCorrectResult() {
 }
 
 function showIncorrectResult() {
-  elements.nextButton.hidden = true;
-  setAudioStatus("不正解です。音声をもう一度再生します。");
+  const answerName = appState.currentQuestion.answer.name;
+
+  if (appState.currentMode === "listening") {
+    setAudioStatus("不正解です。音声をもう一度再生します。");
+    return;
+  }
+
+  setAudioStatus(`不正解です。正解は ${answerName}`);
 }
 
 function setAudioStatus(message) {
@@ -235,6 +391,15 @@ function clearNextQuestionTimer() {
 
   window.clearTimeout(appState.nextQuestionTimer);
   appState.nextQuestionTimer = null;
+}
+
+function clearFlashTimer() {
+  if (!appState.flashTimer) {
+    return;
+  }
+
+  window.clearTimeout(appState.flashTimer);
+  appState.flashTimer = null;
 }
 
 function pickRandomItem(items) {
@@ -327,12 +492,16 @@ function createFallbackImage(label) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-function escapeSvgText(text) {
-  return text
+function escapeHtml(text) {
+  return String(text)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+function escapeSvgText(text) {
+  return escapeHtml(text);
 }
 
 function registerServiceWorker() {

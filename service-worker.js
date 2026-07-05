@@ -1,4 +1,4 @@
-const CACHE_NAME = "bento-trainer-v20";
+const CACHE_NAME = "bento-trainer-v21";
 
 const CACHE_FILES = [
   "./",
@@ -12,6 +12,10 @@ const CACHE_FILES = [
   "./images/icon-512.svg",
   "./images/icon-192.png",
   "./images/icon-512.png",
+  "./images/chicken_nanban.jpg",
+  "./images/karaage.jpg",
+  "./images/nori.jpg",
+  "./sounds/nanban.mp3",
   "./images/hm_2034.jpg",
   "./sounds/hm_2034.wav",
   "./sounds/hm_2034_order.wav",
