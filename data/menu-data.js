@@ -1,50 +1,5 @@
 window.BENTO_MENU_ITEMS = [
   {
-    "id": "chicken_nanban",
-    "name": "チキン南蛮弁当",
-    "kana": "チキンなんばんべんとう",
-    "shortNames": [
-      "ナンバン",
-      "チキンナンバン",
-      "チキン"
-    ],
-    "image": "images/chicken_nanban.jpg",
-    "voices": [
-      "sounds/nanban.mp3"
-    ],
-    "highlight": [
-      "南蛮"
-    ]
-  },
-  {
-    "id": "karaage",
-    "name": "から揚げ弁当",
-    "kana": "からあげべんとう",
-    "shortNames": [
-      "からあげ",
-      "カラアゲ"
-    ],
-    "image": "images/karaage.jpg",
-    "voices": [],
-    "highlight": [
-      "揚"
-    ]
-  },
-  {
-    "id": "nori",
-    "name": "のり弁当",
-    "kana": "のりべんとう",
-    "shortNames": [
-      "のり",
-      "のりべん"
-    ],
-    "image": "images/nori.jpg",
-    "voices": [],
-    "highlight": [
-      "弁当"
-    ]
-  },
-  {
     "id": "hm_2034",
     "name": "牛カルビ＆ホルモン重",
     "image": "images/hm_2034.jpg",

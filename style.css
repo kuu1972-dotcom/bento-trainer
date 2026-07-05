@@ -76,97 +76,9 @@ h1 {
   text-align: right;
 }
 
-.mode-switcher {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  margin: 0 0 16px;
-}
-
-.mode-button,
-.flash-button {
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  background: var(--paper);
-  font-size: 0.95rem;
-  font-weight: 800;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.mode-button.active,
-.flash-button.active {
-  border-color: var(--red);
-  color: white;
-  background: var(--red);
-}
-
 .trainer {
   display: grid;
   gap: 16px;
-}
-
-.prompt-panel {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  box-shadow: var(--shadow);
-  text-align: center;
-}
-
-.prompt-title {
-  min-height: 1.25em;
-  margin: 0;
-  color: var(--ink);
-  font-size: 2rem;
-  font-weight: 900;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.prompt-title.hidden-text {
-  color: transparent;
-  text-shadow: none;
-}
-
-.prompt-title.hidden-text::after {
-  content: "？";
-  color: var(--muted);
-}
-
-.prompt-kana {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.kanji-highlight {
-  display: inline-block;
-  margin: 0 2px;
-  padding: 0 6px;
-  border-radius: 6px;
-  color: #7a180f;
-  background: #ffe08a;
-}
-
-.flash-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-  align-items: center;
-}
-
-.flash-label {
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-align: center;
 }
 
 .audio-panel {
@@ -353,9 +265,5 @@ h1 {
 
   .choice-name {
     font-size: 0.96rem;
-  }
-
-  .prompt-title {
-    font-size: 1.6rem;
   }
 }
