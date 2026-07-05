@@ -1,4 +1,4 @@
-const CACHE_NAME = "bento-trainer-v20-2";
+const CACHE_NAME = "bento-trainer-v20-3";
 
 const CACHE_FILES = [
   "./",

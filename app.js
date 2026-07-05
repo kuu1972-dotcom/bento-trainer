@@ -1,9 +1,10 @@
-const APP_VERSION = "20.2";
+const APP_VERSION = "20.3";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
 const AUTO_NEXT_DELAY_MS = 1200;
 const SCORE_STORAGE_KEY = "bentoTrainerScoresV1";
+const RECENT_ANSWER_LIMIT = 8;
 
 const appState = {
   menuItems: [],
@@ -12,7 +13,8 @@ const appState = {
   answerLocked: false,
   audio: null,
   autoPlayEnabled: false,
-  nextQuestionTimer: null
+  nextQuestionTimer: null,
+  recentAnswerIds: []
 };
 
 const elements = {
@@ -87,6 +89,8 @@ function startNewQuestion(options = {}) {
   stopCurrentAudio();
   appState.answerLocked = false;
   appState.currentQuestion = createRandomQuestion(appState.menuItems);
+  recordQuestionShown(appState.currentQuestion.answer.id);
+  rememberRecentAnswer(appState.currentQuestion.answer.id);
   prepareAudio(appState.currentQuestion.answer);
   renderChoices(appState.currentQuestion.choices);
   elements.nextButton.hidden = true;
@@ -242,7 +246,8 @@ function pickRandomItem(items) {
 }
 
 function pickWeightedAnswer(menuItems) {
-  const weightedItems = menuItems.map((item) => ({
+  const answerPool = getAnswerPool(menuItems);
+  const weightedItems = answerPool.map((item) => ({
     item,
     weight: calculateQuestionWeight(item.id)
   }));
@@ -260,11 +265,37 @@ function pickWeightedAnswer(menuItems) {
   return pickRandomItem(menuItems);
 }
 
+function getAnswerPool(menuItems) {
+  const unaskedItems = menuItems.filter((item) => getScore(item.id).asked === 0);
+  const basePool = unaskedItems.length > 0 ? unaskedItems : menuItems;
+  const notRecentItems = basePool.filter((item) => !appState.recentAnswerIds.includes(item.id));
+
+  // 未出題を優先しつつ、直近で出た商品はできるだけ避ける。
+  return notRecentItems.length >= CHOICE_COUNT ? notRecentItems : basePool;
+}
+
 function calculateQuestionWeight(itemId) {
   const score = getScore(itemId);
-  const weakPointBonus = (score.incorrect * 3) / (score.correct + 1);
+  const weakPointBonus = (score.incorrect * 1.5) / (score.correct + 1);
 
   return Math.max(1, 1 + weakPointBonus);
+}
+
+function recordQuestionShown(itemId) {
+  const score = getScore(itemId);
+
+  appState.scores[itemId] = {
+    ...score,
+    asked: score.asked + 1
+  };
+  saveScores(appState.scores);
+}
+
+function rememberRecentAnswer(itemId) {
+  appState.recentAnswerIds = [
+    itemId,
+    ...appState.recentAnswerIds.filter((recentId) => recentId !== itemId)
+  ].slice(0, RECENT_ANSWER_LIMIT);
 }
 
 function recordAnswerResult(itemId, isCorrect) {
@@ -282,6 +313,7 @@ function getScore(itemId) {
   const score = appState.scores[itemId] || {};
 
   return {
+    asked: Number(score.asked) || 0,
     correct: Number(score.correct) || 0,
     incorrect: Number(score.incorrect) || 0
   };
