@@ -1,10 +1,16 @@
-const APP_VERSION = "20.3";
+const APP_VERSION = "20.4";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
 const AUTO_NEXT_DELAY_MS = 1200;
 const SCORE_STORAGE_KEY = "bentoTrainerScoresV1";
 const RECENT_ANSWER_LIMIT = 8;
+const CATEGORY_WEIGHTS = {
+  "お弁当": 4,
+  "おかずのみ": 1.7,
+  "サイドメニュー": 1,
+  "イベント用": 1.5
+};
 
 const appState = {
   menuItems: [],
@@ -249,7 +255,7 @@ function pickWeightedAnswer(menuItems) {
   const answerPool = getAnswerPool(menuItems);
   const weightedItems = answerPool.map((item) => ({
     item,
-    weight: calculateQuestionWeight(item.id)
+    weight: calculateQuestionWeight(item)
   }));
   const totalWeight = weightedItems.reduce((sum, entry) => sum + entry.weight, 0);
   let randomPoint = Math.random() * totalWeight;
@@ -274,11 +280,12 @@ function getAnswerPool(menuItems) {
   return notRecentItems.length >= CHOICE_COUNT ? notRecentItems : basePool;
 }
 
-function calculateQuestionWeight(itemId) {
-  const score = getScore(itemId);
+function calculateQuestionWeight(item) {
+  const score = getScore(item.id);
+  const categoryWeight = CATEGORY_WEIGHTS[item.category] || 1;
   const weakPointBonus = (score.incorrect * 1.5) / (score.correct + 1);
 
-  return Math.max(1, 1 + weakPointBonus);
+  return Math.max(0.1, categoryWeight * (1 + weakPointBonus));
 }
 
 function recordQuestionShown(itemId) {
@@ -301,6 +308,7 @@ function rememberRecentAnswer(itemId) {
 function recordAnswerResult(itemId, isCorrect) {
   const score = getScore(itemId);
   const nextScore = {
+    ...score,
     correct: score.correct + (isCorrect ? 1 : 0),
     incorrect: score.incorrect + (isCorrect ? 0 : 1)
   };

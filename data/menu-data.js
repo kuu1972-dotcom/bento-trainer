@@ -12,7 +12,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2034",
-    "reading": "ぎゅうカルビ＆ホルモンじゅう"
+    "reading": "ぎゅうカルビ＆ホルモンじゅう",
+    "category": "お弁当"
   },
   {
     "id": "hm_2035",
@@ -27,7 +28,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2035",
-    "reading": "ぎゅうカルビ＆ホルモン弁当"
+    "reading": "ぎゅうカルビ＆ホルモン弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_2036",
@@ -43,7 +45,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2036",
-    "reading": "ばいもりぎゅうカルビ＆ホルモン弁当(肉2倍)"
+    "reading": "ばいもりぎゅうカルビ＆ホルモン弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1795",
@@ -58,7 +61,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1795",
-    "reading": "ねぎ塩レモンとんたんじゅう"
+    "reading": "ねぎ塩レモンとんたんじゅう",
+    "category": "お弁当"
   },
   {
     "id": "hm_1796",
@@ -73,7 +77,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1796",
-    "reading": "ねぎ塩レモンとんたん弁当"
+    "reading": "ねぎ塩レモンとんたん弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1797",
@@ -89,7 +94,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1797",
-    "reading": "ばいもりねぎ塩レモンとんたん弁当(肉2倍)"
+    "reading": "ばいもりねぎ塩レモンとんたん弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1798",
@@ -105,7 +111,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1798",
-    "reading": "うなじゅう(3切れ)"
+    "reading": "うなじゅう(3切れ)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1799",
@@ -121,7 +128,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1799",
-    "reading": "ぎゅうすきうなじゅう(2切れ)"
+    "reading": "ぎゅうすきうなじゅう(2切れ)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1800",
@@ -137,7 +145,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1800",
-    "reading": "おおえびてんうなじゅう(4切れ)"
+    "reading": "おおえびてんうなじゅう(4切れ)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1801",
@@ -153,7 +162,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1801",
-    "reading": "じょう・うなじゅう(6切れ)"
+    "reading": "じょう・うなじゅう(6切れ)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1802",
@@ -168,7 +178,8 @@ window.BENTO_MENU_ITEMS = [
       "ゴーヤーコンビ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1802"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1802",
+    "category": "お弁当"
   },
   {
     "id": "hm_1741",
@@ -184,7 +195,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1741",
-    "reading": "おろしかつめし（どんタイプ）"
+    "reading": "おろしかつめし（どんタイプ）",
+    "category": "お弁当"
   },
   {
     "id": "hm_1742",
@@ -198,7 +210,8 @@ window.BENTO_MENU_ITEMS = [
       "おろしかつ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1742"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1742",
+    "category": "お弁当"
   },
   {
     "id": "hm_1479",
@@ -212,7 +225,8 @@ window.BENTO_MENU_ITEMS = [
       "ゴーヤー弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1479"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1479",
+    "category": "お弁当"
   },
   {
     "id": "hm_1480",
@@ -228,7 +242,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1480",
-    "reading": "ゴーヤーコンビ弁当(照りだれからあげ)"
+    "reading": "ゴーヤーコンビ弁当(照りだれからあげ)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1481",
@@ -243,7 +258,8 @@ window.BENTO_MENU_ITEMS = [
       "ゴーヤーコンビ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1481"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1481",
+    "category": "お弁当"
   },
   {
     "id": "hm_1737",
@@ -257,7 +273,8 @@ window.BENTO_MENU_ITEMS = [
       "沖縄ちゃんぽん"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1737"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1737",
+    "category": "お弁当"
   },
   {
     "id": "hm_1636",
@@ -272,7 +289,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1636",
-    "reading": "ふちゃんぷるー弁当"
+    "reading": "ふちゃんぷるー弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1637",
@@ -288,7 +306,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1637",
-    "reading": "ふコンビ弁当(ビーフ)"
+    "reading": "ふコンビ弁当(ビーフ)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1638",
@@ -304,7 +323,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1638",
-    "reading": "ふコンビ弁当(チキン南蛮)"
+    "reading": "ふコンビ弁当(チキン南蛮)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1622",
@@ -318,7 +338,8 @@ window.BENTO_MENU_ITEMS = [
       "高菜弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1622"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1622",
+    "category": "お弁当"
   },
   {
     "id": "hm_1623",
@@ -332,7 +353,8 @@ window.BENTO_MENU_ITEMS = [
       "ビーフ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1623"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1623",
+    "category": "お弁当"
   },
   {
     "id": "hm_1626",
@@ -347,7 +369,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1626",
-    "reading": "ビーフ＆とりてんタル弁当"
+    "reading": "ビーフ＆とりてんタル弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1625",
@@ -361,7 +384,8 @@ window.BENTO_MENU_ITEMS = [
       "肉増しビーフ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1625"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1625",
+    "category": "お弁当"
   },
   {
     "id": "hm_1563",
@@ -375,7 +399,8 @@ window.BENTO_MENU_ITEMS = [
       "のり弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1563"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1563",
+    "category": "お弁当"
   },
   {
     "id": "hm_1564",
@@ -389,7 +414,8 @@ window.BENTO_MENU_ITEMS = [
       "特のりタル弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1564"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1564",
+    "category": "お弁当"
   },
   {
     "id": "hm_1565",
@@ -403,7 +429,8 @@ window.BENTO_MENU_ITEMS = [
       "全部のせのりタル弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1565"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1565",
+    "category": "お弁当"
   },
   {
     "id": "hm_1566",
@@ -419,7 +446,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1566",
-    "reading": "びっくのりたる弁当(ナポリタン)"
+    "reading": "びっくのりたる弁当(ナポリタン)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1825",
@@ -432,7 +460,8 @@ window.BENTO_MENU_ITEMS = [
       "アジフライのりタル弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1825"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1825",
+    "category": "お弁当"
   },
   {
     "id": "hm_2058",
@@ -445,7 +474,8 @@ window.BENTO_MENU_ITEMS = [
       "しゃけのり弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/2058"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/2058",
+    "category": "お弁当"
   },
   {
     "id": "hm_2059",
@@ -459,7 +489,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2059",
-    "reading": "4コ入りからあげ弁当"
+    "reading": "4コ入りからあげ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_2060",
@@ -473,7 +504,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2060",
-    "reading": "6コ入りからあげ弁当"
+    "reading": "6コ入りからあげ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1635",
@@ -486,7 +518,8 @@ window.BENTO_MENU_ITEMS = [
       "チキン南蛮弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1635"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1635",
+    "category": "お弁当"
   },
   {
     "id": "hm_1573",
@@ -499,7 +532,8 @@ window.BENTO_MENU_ITEMS = [
       "おろしチキン竜田弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1573"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1573",
+    "category": "お弁当"
   },
   {
     "id": "hm_1574",
@@ -512,7 +546,8 @@ window.BENTO_MENU_ITEMS = [
       "ロースとんかつ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1574"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1574",
+    "category": "お弁当"
   },
   {
     "id": "hm_1575",
@@ -525,7 +560,8 @@ window.BENTO_MENU_ITEMS = [
       "しょうが焼き弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1575"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1575",
+    "category": "お弁当"
   },
   {
     "id": "hm_2061",
@@ -539,7 +575,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2061",
-    "reading": "ぎゅう焼肉弁当"
+    "reading": "ぎゅう焼肉弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1720",
@@ -552,7 +589,8 @@ window.BENTO_MENU_ITEMS = [
       "ビーフカットステーキ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1720"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1720",
+    "category": "お弁当"
   },
   {
     "id": "hm_1579",
@@ -565,7 +603,8 @@ window.BENTO_MENU_ITEMS = [
       "デミグラスハンバーグ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1579"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1579",
+    "category": "お弁当"
   },
   {
     "id": "hm_1580",
@@ -578,7 +617,8 @@ window.BENTO_MENU_ITEMS = [
       "和風オニオンソースハンバーグ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1580"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1580",
+    "category": "お弁当"
   },
   {
     "id": "hm_1570",
@@ -591,7 +631,8 @@ window.BENTO_MENU_ITEMS = [
       "チーズハンバーグ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1570"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1570",
+    "category": "お弁当"
   },
   {
     "id": "hm_1583",
@@ -604,7 +645,8 @@ window.BENTO_MENU_ITEMS = [
       "ロースかつとじ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1583"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1583",
+    "category": "お弁当"
   },
   {
     "id": "hm_1585",
@@ -617,7 +659,8 @@ window.BENTO_MENU_ITEMS = [
       "肉野菜炒め弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1585"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1585",
+    "category": "お弁当"
   },
   {
     "id": "hm_1830",
@@ -630,7 +673,8 @@ window.BENTO_MENU_ITEMS = [
       "アジフライ＆しょうが焼き弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1830"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1830",
+    "category": "お弁当"
   },
   {
     "id": "hm_1764",
@@ -644,7 +688,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1764",
-    "reading": "しょうが焼き＆からあげ弁当"
+    "reading": "しょうが焼き＆からあげ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1765",
@@ -658,7 +703,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1765",
-    "reading": "ぎゅう焼肉＆からあげ弁当"
+    "reading": "ぎゅう焼肉＆からあげ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1767",
@@ -672,7 +718,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1767",
-    "reading": "デミグラスハンバーグ＆からあげ弁当"
+    "reading": "デミグラスハンバーグ＆からあげ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1768",
@@ -686,7 +733,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1768",
-    "reading": "和風オニオンソースハンバーグ＆からあげ弁当"
+    "reading": "和風オニオンソースハンバーグ＆からあげ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_1844",
@@ -701,7 +749,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1844",
-    "reading": "ばいもりおろしチキン竜田弁当(肉2倍)"
+    "reading": "ばいもりおろしチキン竜田弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1845",
@@ -716,7 +765,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1845",
-    "reading": "ばいもりロースとんかつ弁当(肉2倍)"
+    "reading": "ばいもりロースとんかつ弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1846",
@@ -731,7 +781,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1846",
-    "reading": "ばいもりしょうが焼き弁当(肉2倍)"
+    "reading": "ばいもりしょうが焼き弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1847",
@@ -746,7 +797,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1847",
-    "reading": "ばいもりぎゅう焼肉弁当(肉2倍)"
+    "reading": "ばいもりぎゅう焼肉弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1848",
@@ -761,7 +813,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1848",
-    "reading": "ばいもりビーフカットステーキ弁当(肉2倍)"
+    "reading": "ばいもりビーフカットステーキ弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1849",
@@ -776,7 +829,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1849",
-    "reading": "ばいもりデミグラスハンバーグ弁当(肉2倍)"
+    "reading": "ばいもりデミグラスハンバーグ弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1850",
@@ -791,7 +845,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1850",
-    "reading": "ばいもり和風オニオンソースハンバーグ弁当(肉2倍)"
+    "reading": "ばいもり和風オニオンソースハンバーグ弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1851",
@@ -806,7 +861,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1851",
-    "reading": "ばいもりチーズハンバーグ弁当(肉2倍)"
+    "reading": "ばいもりチーズハンバーグ弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1852",
@@ -821,7 +877,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1852",
-    "reading": "ばいもりロースかつとじ弁当(肉2倍)"
+    "reading": "ばいもりロースかつとじ弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1855",
@@ -836,7 +893,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1855",
-    "reading": "ばいもりチキン南蛮弁当(肉2倍)"
+    "reading": "ばいもりチキン南蛮弁当(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1586",
@@ -849,7 +907,8 @@ window.BENTO_MENU_ITEMS = [
       "とりめし弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1586"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1586",
+    "category": "お弁当"
   },
   {
     "id": "hm_1587",
@@ -863,7 +922,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1587",
-    "reading": "親子どん"
+    "reading": "親子どん",
+    "category": "お弁当"
   },
   {
     "id": "hm_1588",
@@ -877,7 +937,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1588",
-    "reading": "ロースかつどん"
+    "reading": "ロースかつどん",
+    "category": "お弁当"
   },
   {
     "id": "hm_1589",
@@ -892,7 +953,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1589",
-    "reading": "Wロースかつどん(肉2倍)"
+    "reading": "Wロースかつどん(肉2倍)",
+    "category": "お弁当"
   },
   {
     "id": "hm_1590",
@@ -905,7 +967,8 @@ window.BENTO_MENU_ITEMS = [
       "カレー"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1590"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1590",
+    "category": "お弁当"
   },
   {
     "id": "hm_1591",
@@ -918,7 +981,8 @@ window.BENTO_MENU_ITEMS = [
       "ロースカツカレー"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1591"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1591",
+    "category": "お弁当"
   },
   {
     "id": "hm_1593",
@@ -931,7 +995,8 @@ window.BENTO_MENU_ITEMS = [
       "白身フライカレー"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1593"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1593",
+    "category": "お弁当"
   },
   {
     "id": "hm_1553",
@@ -944,7 +1009,8 @@ window.BENTO_MENU_ITEMS = [
       "特製ナポリタン＆サラダ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1553"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1553",
+    "category": "お弁当"
   },
   {
     "id": "hm_1555",
@@ -958,7 +1024,8 @@ window.BENTO_MENU_ITEMS = [
       "W特製ナポリタン＆サラダ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1555"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1555",
+    "category": "お弁当"
   },
   {
     "id": "hm_1554",
@@ -971,7 +1038,8 @@ window.BENTO_MENU_ITEMS = [
       "特製ナポリタン弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1554"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1554",
+    "category": "お弁当"
   },
   {
     "id": "hm_1556",
@@ -985,7 +1053,8 @@ window.BENTO_MENU_ITEMS = [
       "W特製ナポリタン弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1556"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1556",
+    "category": "お弁当"
   },
   {
     "id": "hm_1710",
@@ -999,7 +1068,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1710",
-    "reading": "ビーフカットステーキじゅう"
+    "reading": "ビーフカットステーキじゅう",
+    "category": "お弁当"
   },
   {
     "id": "hm_1594",
@@ -1013,7 +1083,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1594",
-    "reading": "もちミニ いろどり 豆腐ハンバーグ弁当"
+    "reading": "もちミニ いろどり 豆腐ハンバーグ弁当",
+    "category": "お弁当"
   },
   {
     "id": "hm_2057",
@@ -1026,7 +1097,8 @@ window.BENTO_MENU_ITEMS = [
       "もちミニ®しゃけ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/2057"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/2057",
+    "category": "お弁当"
   },
   {
     "id": "hm_2054",
@@ -1040,7 +1112,8 @@ window.BENTO_MENU_ITEMS = [
       "幕の内弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/2054"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/2054",
+    "category": "お弁当"
   },
   {
     "id": "hm_2055",
@@ -1055,7 +1128,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2055",
-    "reading": "幕の内弁当（ぎゅう焼肉）"
+    "reading": "幕の内弁当（ぎゅう焼肉）",
+    "category": "お弁当"
   },
   {
     "id": "hm_2056",
@@ -1068,7 +1142,8 @@ window.BENTO_MENU_ITEMS = [
       "特撰幕の内弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/2056"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/2056",
+    "category": "お弁当"
   },
   {
     "id": "hm_1598",
@@ -1081,7 +1156,8 @@ window.BENTO_MENU_ITEMS = [
       "洋風バラエティ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1598"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1598",
+    "category": "お弁当"
   },
   {
     "id": "hm_1714",
@@ -1094,7 +1170,8 @@ window.BENTO_MENU_ITEMS = [
       "スペシャル洋風バラエティ弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1714"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1714",
+    "category": "お弁当"
   },
   {
     "id": "hm_1704",
@@ -1108,7 +1185,8 @@ window.BENTO_MENU_ITEMS = [
       "ドラえもんランチ/ドラミちゃんランチ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1704"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1704",
+    "category": "お弁当"
   },
   {
     "id": "hm_1705",
@@ -1122,7 +1200,8 @@ window.BENTO_MENU_ITEMS = [
       "ドラえもんランチ/ドラミちゃんランチ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1705"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1705",
+    "category": "お弁当"
   },
   {
     "id": "hm_2037",
@@ -1136,7 +1215,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2037",
-    "reading": "ぎゅうカルビ＆ホルモン　おかずのみ"
+    "reading": "ぎゅうカルビ＆ホルモン　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_2038",
@@ -1151,7 +1231,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2038",
-    "reading": "ばいもりぎゅうカルビ＆ホルモン(肉2倍)　おかずのみ"
+    "reading": "ばいもりぎゅうカルビ＆ホルモン(肉2倍)　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1805",
@@ -1165,7 +1246,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1805",
-    "reading": "ねぎ塩レモンとんたん　おかずのみ"
+    "reading": "ねぎ塩レモンとんたん　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1806",
@@ -1180,7 +1262,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1806",
-    "reading": "ばいもりねぎ塩レモンとんたん(肉2倍)　おかずのみ"
+    "reading": "ばいもりねぎ塩レモンとんたん(肉2倍)　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1807",
@@ -1193,7 +1276,8 @@ window.BENTO_MENU_ITEMS = [
       "8コ入りチキンBOX 3種のディップソースセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1807"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1807",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1808",
@@ -1206,7 +1290,8 @@ window.BENTO_MENU_ITEMS = [
       "12コ入りチキンBOX 3種のディップソースセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1808"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1808",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1810",
@@ -1219,7 +1304,8 @@ window.BENTO_MENU_ITEMS = [
       "チキポテBOX 3種のディップソースセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1810"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1810",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1811",
@@ -1232,7 +1318,8 @@ window.BENTO_MENU_ITEMS = [
       "白身フライ＆チキンBOX 3種のディップソースセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1811"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1811",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1812",
@@ -1245,7 +1332,8 @@ window.BENTO_MENU_ITEMS = [
       "フライドポテトBOX 3種のディップソースセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1812"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1812",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1815",
@@ -1259,7 +1347,8 @@ window.BENTO_MENU_ITEMS = [
       "3種のディップソースセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1815"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1815",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1743",
@@ -1272,7 +1361,8 @@ window.BENTO_MENU_ITEMS = [
       "おろしかつ　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1743"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1743",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1483",
@@ -1285,7 +1375,8 @@ window.BENTO_MENU_ITEMS = [
       "ゴーヤー　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1483"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1483",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1642",
@@ -1299,7 +1390,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1642",
-    "reading": "ふちゃんぷるー おかずのみ"
+    "reading": "ふちゃんぷるー おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_2069",
@@ -1313,7 +1405,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2069",
-    "reading": "4コ入りからあげ　おかずのみ"
+    "reading": "4コ入りからあげ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_2070",
@@ -1327,7 +1420,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2070",
-    "reading": "6コ入りからあげ　おかずのみ"
+    "reading": "6コ入りからあげ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1639",
@@ -1340,7 +1434,8 @@ window.BENTO_MENU_ITEMS = [
       "チキン南蛮　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1639"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1639",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1606",
@@ -1353,7 +1448,8 @@ window.BENTO_MENU_ITEMS = [
       "おろしチキン竜田　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1606"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1606",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1607",
@@ -1366,7 +1462,8 @@ window.BENTO_MENU_ITEMS = [
       "ロースとんかつ　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1607"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1607",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1608",
@@ -1379,7 +1476,8 @@ window.BENTO_MENU_ITEMS = [
       "しょうが焼き　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1608"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1608",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1610",
@@ -1393,7 +1491,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1610",
-    "reading": "ぎゅう焼肉　おかずのみ"
+    "reading": "ぎゅう焼肉　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1722",
@@ -1406,7 +1505,8 @@ window.BENTO_MENU_ITEMS = [
       "ビーフカットステーキ　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1722"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1722",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1613",
@@ -1419,7 +1519,8 @@ window.BENTO_MENU_ITEMS = [
       "デミグラスハンバーグ　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1613"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1613",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1614",
@@ -1432,7 +1533,8 @@ window.BENTO_MENU_ITEMS = [
       "和風オニオンソースハンバーグ　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1614"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1614",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1603",
@@ -1445,7 +1547,8 @@ window.BENTO_MENU_ITEMS = [
       "チーズハンバーグ弁当　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1603"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1603",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1618",
@@ -1458,7 +1561,8 @@ window.BENTO_MENU_ITEMS = [
       "ロースかつとじ　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1618"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1618",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1620",
@@ -1471,7 +1575,8 @@ window.BENTO_MENU_ITEMS = [
       "肉野菜炒め　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1620"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1620",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1829",
@@ -1484,7 +1589,8 @@ window.BENTO_MENU_ITEMS = [
       "アジフライ＆しょうが焼き　おかずのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1829"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1829",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1773",
@@ -1498,7 +1604,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1773",
-    "reading": "しょうが焼き＆からあげ　おかずのみ"
+    "reading": "しょうが焼き＆からあげ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1774",
@@ -1512,7 +1619,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1774",
-    "reading": "ぎゅう焼肉＆からあげ　おかずのみ"
+    "reading": "ぎゅう焼肉＆からあげ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1775",
@@ -1526,7 +1634,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1775",
-    "reading": "デミグラスハンバーグ＆からあげ　おかずのみ"
+    "reading": "デミグラスハンバーグ＆からあげ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1776",
@@ -1540,7 +1649,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1776",
-    "reading": "和風オニオンソースハンバーグ＆からあげ　おかずのみ"
+    "reading": "和風オニオンソースハンバーグ＆からあげ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1869",
@@ -1554,7 +1664,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1869",
-    "reading": "ばいもりおろしチキン竜田　おかずのみ"
+    "reading": "ばいもりおろしチキン竜田　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1870",
@@ -1568,7 +1679,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1870",
-    "reading": "ばいもりロースとんかつ　おかずのみ"
+    "reading": "ばいもりロースとんかつ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1871",
@@ -1582,7 +1694,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1871",
-    "reading": "ばいもりしょうが焼き　おかずのみ"
+    "reading": "ばいもりしょうが焼き　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1872",
@@ -1596,7 +1709,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1872",
-    "reading": "ばいもりぎゅう焼肉　おかずのみ"
+    "reading": "ばいもりぎゅう焼肉　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1873",
@@ -1610,7 +1724,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1873",
-    "reading": "ばいもりビーフカットステーキ　おかずのみ"
+    "reading": "ばいもりビーフカットステーキ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1874",
@@ -1624,7 +1739,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1874",
-    "reading": "ばいもりデミグラスハンバーグ　おかずのみ"
+    "reading": "ばいもりデミグラスハンバーグ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1875",
@@ -1638,7 +1754,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1875",
-    "reading": "ばいもり和風オニオンソースハンバーグ　おかずのみ"
+    "reading": "ばいもり和風オニオンソースハンバーグ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1876",
@@ -1652,7 +1769,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1876",
-    "reading": "ばいもりチーズハンバーグ　おかずのみ"
+    "reading": "ばいもりチーズハンバーグ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1877",
@@ -1666,7 +1784,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1877",
-    "reading": "ばいもりロースかつとじ　おかずのみ"
+    "reading": "ばいもりロースかつとじ　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1880",
@@ -1680,7 +1799,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1880",
-    "reading": "ばいもりチキン南蛮　おかずのみ"
+    "reading": "ばいもりチキン南蛮　おかずのみ",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1621",
@@ -1693,7 +1813,8 @@ window.BENTO_MENU_ITEMS = [
       "カレー　ルーのみ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1621"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1621",
+    "category": "おかずのみ"
   },
   {
     "id": "hm_1787",
@@ -1706,7 +1827,8 @@ window.BENTO_MENU_ITEMS = [
       "8コ入りチキンBOX"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1787"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1787",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1788",
@@ -1719,7 +1841,8 @@ window.BENTO_MENU_ITEMS = [
       "12コ入りチキンBOX"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1788"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1788",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1790",
@@ -1732,7 +1855,8 @@ window.BENTO_MENU_ITEMS = [
       "チキポテBOX"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1790"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1790",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1791",
@@ -1745,7 +1869,8 @@ window.BENTO_MENU_ITEMS = [
       "白身フライ＆チキンBOX"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1791"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1791",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1792",
@@ -1758,7 +1883,8 @@ window.BENTO_MENU_ITEMS = [
       "フライドポテトBOX"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1792"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1792",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_2039",
@@ -1773,7 +1899,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2039",
-    "reading": "うまから骨付きレッドチキン(4本入り)"
+    "reading": "うまから骨付きレッドチキン(4本入り)",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_2040",
@@ -1788,7 +1915,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/2040",
-    "reading": "うまから骨付きレッドチキン(8本入り)"
+    "reading": "うまから骨付きレッドチキン(8本入り)",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1785",
@@ -1801,7 +1929,8 @@ window.BENTO_MENU_ITEMS = [
       "ミニ冷やしわかめうどん"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1785"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1785",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1327",
@@ -1815,7 +1944,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1327",
-    "reading": "うまから特製豚汁"
+    "reading": "うまから特製豚汁",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1643",
@@ -1828,7 +1958,8 @@ window.BENTO_MENU_ITEMS = [
       "おにぎりセット"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1643"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1643",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1640",
@@ -1842,7 +1973,8 @@ window.BENTO_MENU_ITEMS = [
       "おにぎり"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1640"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1640",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1633",
@@ -1856,7 +1988,8 @@ window.BENTO_MENU_ITEMS = [
       "おにぎり"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1633"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1633",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1631",
@@ -1870,7 +2003,8 @@ window.BENTO_MENU_ITEMS = [
       "おにぎり"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1631"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1631",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1632",
@@ -1884,7 +2018,8 @@ window.BENTO_MENU_ITEMS = [
       "おにぎり"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1632"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1632",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1658",
@@ -1899,7 +2034,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1658",
-    "reading": "プラスからあげ（2コ入り）"
+    "reading": "プラスからあげ（2コ入り）",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1659",
@@ -1912,7 +2048,8 @@ window.BENTO_MENU_ITEMS = [
       "ほっとチキン"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1659"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1659",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1660",
@@ -1927,7 +2064,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1660",
-    "reading": "手羽からあげ(しお味)5本入り"
+    "reading": "手羽からあげ(しお味)5本入り",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1661",
@@ -1942,7 +2080,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1661",
-    "reading": "手羽からあげ(しお味)10本入り"
+    "reading": "手羽からあげ(しお味)10本入り",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1662",
@@ -1955,7 +2094,8 @@ window.BENTO_MENU_ITEMS = [
       "フライドポテト"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1662"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1662",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1663",
@@ -1969,7 +2109,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1663",
-    "reading": "パリパリはるまき"
+    "reading": "パリパリはるまき",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1664",
@@ -1982,7 +2123,8 @@ window.BENTO_MENU_ITEMS = [
       "たっぷりグリーンサラダ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1664"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1664",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1665",
@@ -1995,7 +2137,8 @@ window.BENTO_MENU_ITEMS = [
       "7品目のミックスサラダ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1665"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1665",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1366",
@@ -2008,7 +2151,8 @@ window.BENTO_MENU_ITEMS = [
       "3種根菜の煮物"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1366"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1366",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1094",
@@ -2021,7 +2165,8 @@ window.BENTO_MENU_ITEMS = [
       "6種具材のひじき煮"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1094"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1094",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1095",
@@ -2034,7 +2179,8 @@ window.BENTO_MENU_ITEMS = [
       "さっぱりゆず大根"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1095"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1095",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1666",
@@ -2047,7 +2193,8 @@ window.BENTO_MENU_ITEMS = [
       "旨さやみつきキムチ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1666"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1666",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1667",
@@ -2061,7 +2208,8 @@ window.BENTO_MENU_ITEMS = [
       "ライス単品"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1667"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1667",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1668",
@@ -2074,7 +2222,8 @@ window.BENTO_MENU_ITEMS = [
       "ミニわかめうどん"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1668"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1668",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1326",
@@ -2087,7 +2236,8 @@ window.BENTO_MENU_ITEMS = [
       "特製豚汁"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1326"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1326",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1669",
@@ -2100,7 +2250,8 @@ window.BENTO_MENU_ITEMS = [
       "豚汁"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1669"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1669",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1670",
@@ -2113,7 +2264,8 @@ window.BENTO_MENU_ITEMS = [
       "わかめスープ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1670"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1670",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1671",
@@ -2126,7 +2278,8 @@ window.BENTO_MENU_ITEMS = [
       "たまごスープ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1671"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1671",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1672",
@@ -2139,7 +2292,8 @@ window.BENTO_MENU_ITEMS = [
       "しじみのみそ汁"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1672"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1672",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1673",
@@ -2152,7 +2306,8 @@ window.BENTO_MENU_ITEMS = [
       "海苔とあおさのみそ汁"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1673"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1673",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1816",
@@ -2165,7 +2320,8 @@ window.BENTO_MENU_ITEMS = [
       "アジフライ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1816"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1816",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1675",
@@ -2179,7 +2335,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1675",
-    "reading": "からあげ"
+    "reading": "からあげ",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1676",
@@ -2192,7 +2349,8 @@ window.BENTO_MENU_ITEMS = [
       "メンチカツ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1676"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1676",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1677",
@@ -2205,7 +2363,8 @@ window.BENTO_MENU_ITEMS = [
       "白身フライ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1677"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1677",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1678",
@@ -2218,7 +2377,8 @@ window.BENTO_MENU_ITEMS = [
       "エビフライ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1678"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1678",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1679",
@@ -2231,7 +2391,8 @@ window.BENTO_MENU_ITEMS = [
       "ちくわ天"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1679"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1679",
+    "category": "サイドメニュー"
   },
   {
     "id": "hm_1686",
@@ -2244,7 +2405,8 @@ window.BENTO_MENU_ITEMS = [
       "オードブル"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1686"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1686",
+    "category": "イベント用"
   },
   {
     "id": "hm_1687",
@@ -2257,7 +2419,8 @@ window.BENTO_MENU_ITEMS = [
       "オードブル"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1687"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1687",
+    "category": "イベント用"
   },
   {
     "id": "hm_1688",
@@ -2270,7 +2433,8 @@ window.BENTO_MENU_ITEMS = [
       "オードブル"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1688"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1688",
+    "category": "イベント用"
   },
   {
     "id": "hm_1689",
@@ -2283,7 +2447,8 @@ window.BENTO_MENU_ITEMS = [
       "おつまみプレート"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1689"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1689",
+    "category": "イベント用"
   },
   {
     "id": "hm_1690",
@@ -2296,7 +2461,8 @@ window.BENTO_MENU_ITEMS = [
       "特注弁当　松"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1690"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1690",
+    "category": "イベント用"
   },
   {
     "id": "hm_1740",
@@ -2309,7 +2475,8 @@ window.BENTO_MENU_ITEMS = [
       "特注弁当　竹"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1740"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1740",
+    "category": "イベント用"
   },
   {
     "id": "hm_1201",
@@ -2322,7 +2489,8 @@ window.BENTO_MENU_ITEMS = [
       "特注弁当　梅"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1201"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1201",
+    "category": "イベント用"
   },
   {
     "id": "hm_1692",
@@ -2335,7 +2503,8 @@ window.BENTO_MENU_ITEMS = [
       "特注弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1692"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1692",
+    "category": "イベント用"
   },
   {
     "id": "hm_1641",
@@ -2349,7 +2518,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1641",
-    "reading": "特注ふデラックス弁当"
+    "reading": "特注ふデラックス弁当",
+    "category": "イベント用"
   },
   {
     "id": "hm_1482",
@@ -2362,7 +2532,8 @@ window.BENTO_MENU_ITEMS = [
       "特注ゴーヤーデラックス弁当"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1482"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1482",
+    "category": "イベント用"
   },
   {
     "id": "hm_1695",
@@ -2375,7 +2546,8 @@ window.BENTO_MENU_ITEMS = [
       "スポーツ弁当　のり"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1695"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1695",
+    "category": "イベント用"
   },
   {
     "id": "hm_1693",
@@ -2388,7 +2560,8 @@ window.BENTO_MENU_ITEMS = [
       "スポーツ弁当　しょうが焼き＆焼売"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1693"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1693",
+    "category": "イベント用"
   },
   {
     "id": "hm_1694",
@@ -2402,7 +2575,8 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1694",
-    "reading": "スポーツ弁当　からあげ＆デミメンチ"
+    "reading": "スポーツ弁当　からあげ＆デミメンチ",
+    "category": "イベント用"
   },
   {
     "id": "hm_1696",
@@ -2415,7 +2589,8 @@ window.BENTO_MENU_ITEMS = [
       "スポーツ弁当　バラエティ"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1696"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1696",
+    "category": "イベント用"
   },
   {
     "id": "hm_1698",
@@ -2428,6 +2603,7 @@ window.BENTO_MENU_ITEMS = [
       "スポーツ弁当　12品目の幕の内"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1698"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1698",
+    "category": "イベント用"
   }
 ];
