@@ -1,9 +1,10 @@
-const CACHE_NAME = "bento-trainer-v20-7";
+const CACHE_NAME = "bento-trainer-v20-8";
 
 const CACHE_FILES = [
   "./",
   "./index.html",
   "./style.css",
+  "./style.css?v=20.8",
   "./app.js",
   "./manifest.json",
   "./data/menu.json",
