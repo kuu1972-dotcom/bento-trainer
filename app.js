@@ -1,4 +1,4 @@
-const APP_VERSION = "20.4";
+const APP_VERSION = "20.5";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
 const CHOICE_COUNT = 3;
