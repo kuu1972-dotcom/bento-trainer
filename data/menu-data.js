@@ -137,7 +137,7 @@ window.BENTO_MENU_ITEMS = [
     ],
     "source": "ほっともっと 沖縄県メニュー",
     "source_url": "https://www.hottomotto.com/menu_list/view/47/1800",
-    "reading": "大海老天うなじゅう(4切れ)"
+    "reading": "おおえびてんうなじゅう(4切れ)"
   },
   {
     "id": "hm_1801",
@@ -1968,7 +1968,8 @@ window.BENTO_MENU_ITEMS = [
       "パリパリ春巻"
     ],
     "source": "ほっともっと 沖縄県メニュー",
-    "source_url": "https://www.hottomotto.com/menu_list/view/47/1663"
+    "source_url": "https://www.hottomotto.com/menu_list/view/47/1663",
+    "reading": "パリパリはるまき"
   },
   {
     "id": "hm_1664",
