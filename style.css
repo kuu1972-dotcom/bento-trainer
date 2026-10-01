@@ -97,6 +97,24 @@ h1 {
   font-weight: 700;
 }
 
+.score-strip {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--deep-red);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.score-strip span {
+  min-width: 112px;
+  padding: 6px 10px;
+  border: 1px solid rgba(217, 39, 28, 0.18);
+  border-radius: 999px;
+  background: #fff6ef;
+}
+
 .play-button {
   width: 100%;
   min-height: 58px;
@@ -197,17 +215,20 @@ h1 {
   place-items: center;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.84);
-  font-size: 3rem;
   font-weight: 900;
   line-height: 1;
 }
 
 .choice-card.correct .choice-image-wrap::after {
-  content: "⭕";
+  content: "OK";
+  color: #2f9e44;
+  font-size: 1.45rem;
 }
 
 .choice-card.incorrect .choice-image-wrap::after {
-  content: "❌";
+  content: "X";
+  color: #d9271c;
+  font-size: 2.2rem;
 }
 
 .choice-name {
@@ -243,24 +264,32 @@ h1 {
     padding-right: 12px;
   }
 
+  .score-strip {
+    display: grid;
+    gap: 6px;
+  }
+
+  .score-strip span {
+    min-width: 0;
+  }
+
   .choice-card {
     grid-template-columns: 76px minmax(0, 1fr);
     min-height: 92px;
   }
 
-  .choice-image {
-    width: 66px;
-    height: 66px;
-  }
-
+  .choice-image,
   .choice-image-wrap {
     width: 66px;
     height: 66px;
   }
 
-  .choice-card.correct .choice-image-wrap::after,
+  .choice-card.correct .choice-image-wrap::after {
+    font-size: 1.1rem;
+  }
+
   .choice-card.incorrect .choice-image-wrap::after {
-    font-size: 2.35rem;
+    font-size: 1.75rem;
   }
 
   .choice-name {

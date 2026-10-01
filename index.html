@@ -17,29 +17,33 @@
     <main class="app-shell">
       <header class="app-header">
         <p class="brand">Bento Trainer</p>
-        <h1>🍱 聞き取りトレーニング</h1>
-        <p class="subtitle">音声を聞いて、注文されたお弁当を選んでください。</p>
+        <h1>&#32862;&#12365;&#21462;&#12426;&#12488;&#12524;&#12540;&#12491;&#12531;&#12464;</h1>
+        <p class="subtitle">&#38899;&#22768;&#12434;&#32862;&#12356;&#12390;&#12289;&#27880;&#25991;&#12373;&#12428;&#12383;&#12362;&#24321;&#24403;&#12434;&#36984;&#12435;&#12391;&#12367;&#12384;&#12373;&#12356;&#12290;</p>
       </header>
 
       <section class="trainer" aria-labelledby="question-title">
         <div class="audio-panel">
-          <p id="question-title" class="question-label">注文音声</p>
+          <p id="question-title" class="question-label">&#27880;&#25991;&#38899;&#22768;</p>
+          <div class="score-strip" aria-label="learning status">
+            <span id="sessionScore">&#27491;&#35299; 0 / 0</span>
+            <span id="accuracyScore">&#27491;&#31572;&#29575; --%</span>
+          </div>
           <button id="playButton" class="play-button" type="button">
-            <span aria-hidden="true">🔊</span>
-            音声を再生
+            <span aria-hidden="true">&#9654;</span>
+            &#38899;&#22768;&#12434;&#20877;&#29983;
           </button>
-          <p id="audioStatus" class="status-text" role="status">準備中...</p>
-          <p id="offlineStatus" class="offline-status" role="status">オフライン準備を確認中...</p>
+          <p id="audioStatus" class="status-text" role="status">&#28310;&#20633;&#20013;...</p>
+          <p id="offlineStatus" class="offline-status" role="status">&#12458;&#12501;&#12521;&#12452;&#12531;&#28310;&#20633;&#12434;&#30906;&#35469;&#20013;...</p>
         </div>
 
-        <div id="choices" class="choice-grid" aria-label="商品を選択"></div>
+        <div id="choices" class="choice-grid" aria-label="choices"></div>
 
-        <button id="nextButton" class="next-button" type="button" hidden>次の問題</button>
+        <button id="nextButton" class="next-button" type="button" hidden>&#27425;&#12398;&#21839;&#38988;</button>
       </section>
-      <p id="versionLabel" class="version-label" aria-label="現在のバージョン"></p>
+      <p id="versionLabel" class="version-label" aria-label="app version"></p>
     </main>
 
-    <script src="data/menu-data.js?v=20"></script>
-    <script src="app.js?v=20"></script>
+    <script src="data/menu-data.js?v=24"></script>
+    <script src="app.js?v=24"></script>
   </body>
 </html>

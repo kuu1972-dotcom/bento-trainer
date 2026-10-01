@@ -1,7 +1,7 @@
 {
   "name": "Bento Trainer",
   "short_name": "Bento Trainer",
-  "description": "外国人スタッフ向け注文聞き取りトレーニングアプリ",
+  "description": "\u6ce8\u6587\u97f3\u58f0\u3092\u805e\u304d\u53d6\u308a\u3001\u8a72\u5f53\u3059\u308b\u5f01\u5f53\u3092\u9078\u3076\u30c8\u30ec\u30fc\u30cb\u30f3\u30b0\u30a2\u30d7\u30ea",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,13 +1,52 @@
-const APP_VERSION = "20";
+const APP_VERSION = "24";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
-const CACHE_READY_MESSAGE = "音声を聞いて商品を選んでください。";
+const CACHE_READY_MESSAGE = "\u97f3\u58f0\u3092\u805e\u3044\u3066\u5546\u54c1\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002";
 const CHOICE_COUNT = 3;
 const AUTO_NEXT_DELAY_MS = 1200;
 const SCORE_STORAGE_KEY = "bentoTrainerScoresV1";
+const CATEGORY_SHARES = { bento: 70, okazu: 15, side: 10, event: 5 };
+const NEW_BENTO_SHARE = 0.4;
+
+const FALLBACK_MENU_ITEMS = [
+  {
+    id: "hm_2181",
+    name: "\u5f97\u5929\u4e3c",
+    image: "images/hm_2181.jpg",
+    voices: ["sounds/hm_2181.wav", "sounds/hm_2181_order.wav"]
+  },
+  {
+    id: "hm_2317",
+    name: "\u306e\u308a\u5f01\u5f53",
+    image: "images/hm_2317.jpg",
+    voices: ["sounds/hm_2317.wav", "sounds/hm_2317_order.wav"]
+  },
+  {
+    id: "hm_2237",
+    name: "4\u30b3\u5165\u308a\u304b\u3089\u63da\u5f01\u5f53",
+    image: "images/hm_2237.jpg",
+    voices: ["sounds/hm_2237.wav", "sounds/hm_2237_order.wav"]
+  },
+  {
+    id: "hm_2343",
+    name: "\u30c1\u30ad\u30f3\u5357\u86ee\u5f01\u5f53",
+    image: "images/hm_2343.jpg",
+    voices: ["sounds/hm_2343.wav", "sounds/hm_2343_order.wav"]
+  },
+  {
+    id: "hm_2312",
+    name: "\u6c96\u7e04\u3061\u3083\u3093\u307d\u3093",
+    image: "images/hm_2312.jpg",
+    voices: ["sounds/hm_2312.wav", "sounds/hm_2312_order.wav"]
+  }
+];
 
 const appState = {
   menuItems: [],
   scores: {},
+  session: {
+    correct: 0,
+    total: 0
+  },
   currentQuestion: null,
   answerLocked: false,
   audio: null,
@@ -21,6 +60,8 @@ const elements = {
   audioStatus: document.querySelector("#audioStatus"),
   offlineStatus: document.querySelector("#offlineStatus"),
   versionLabel: document.querySelector("#versionLabel"),
+  sessionScore: document.querySelector("#sessionScore"),
+  accuracyScore: document.querySelector("#accuracyScore"),
   choices: document.querySelector("#choices")
 };
 
@@ -28,7 +69,8 @@ document.addEventListener("DOMContentLoaded", initializeApp);
 
 async function initializeApp() {
   renderVersionLabel();
-  updateOfflineStatus("オフライン準備を確認中...");
+  renderSessionScore();
+  updateOfflineStatus("\u30aa\u30d5\u30e9\u30a4\u30f3\u6e96\u5099\u3092\u78ba\u8a8d\u4e2d...");
   registerServiceWorker();
 
   try {
@@ -36,49 +78,98 @@ async function initializeApp() {
     appState.scores = loadScores();
     startNewQuestion();
   } catch (error) {
-    setAudioStatus("データを読み込めませんでした。ファイル構成を確認してください。");
+    setAudioStatus("\u30c7\u30fc\u30bf\u3092\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u30d5\u30a1\u30a4\u30eb\u69cb\u6210\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002");
     elements.playButton.disabled = true;
     console.error(error);
   }
 
   elements.playButton.addEventListener("click", playCurrentAudio);
-  elements.nextButton.addEventListener("click", startNewQuestion);
+  elements.nextButton.addEventListener("click", () => startNewQuestion());
 }
 
 function renderVersionLabel() {
-  if (!elements.versionLabel) {
-    return;
+  if (elements.versionLabel) {
+    elements.versionLabel.textContent = `v${APP_VERSION}`;
   }
-
-  elements.versionLabel.textContent = `v${APP_VERSION}`;
 }
 
 async function loadMenuItems() {
-  if (window.location.protocol === "file:") {
-    return loadEmbeddedMenuItems();
-  }
+  let menuItems = [];
 
-  try {
-    const response = await fetch(MENU_DATA_PATH, { cache: "no-cache" });
+  if (window.location.protocol !== "file:") {
+    try {
+      const response = await fetch(MENU_DATA_PATH, { cache: "no-cache" });
 
-    if (!response.ok) {
-      throw new Error(`menu.json load failed: ${response.status}`);
+      if (!response.ok) {
+        throw new Error(`menu.json load failed: ${response.status}`);
+      }
+
+      menuItems = await response.json();
+    } catch (error) {
+      console.warn("menu.json fetch failed. fallback menu will be used.", error);
     }
-
-    return response.json();
-  } catch (error) {
-    console.warn("menu.json fetch failed. embedded menu data will be used.", error);
-    return loadEmbeddedMenuItems();
   }
+
+  if (!isUsableMenu(menuItems)) {
+    menuItems = loadEmbeddedMenuItems();
+  }
+
+  if (!isUsableMenu(menuItems)) {
+    console.warn("menu data is not usable. fallback menu will be used.");
+    menuItems = FALLBACK_MENU_ITEMS;
+    setAudioStatus("\u30e1\u30cb\u30e5\u30fc\u30c7\u30fc\u30bf\u306b\u554f\u984c\u304c\u3042\u308b\u305f\u3081\u3001\u4ee3\u8868\u30e1\u30cb\u30e5\u30fc\u3067\u7df4\u7fd2\u3057\u307e\u3059\u3002");
+  }
+
+  const normalizedItems = menuItems.map(normalizeMenuItem).filter(Boolean);
+
+  if (normalizedItems.length < CHOICE_COUNT) {
+    throw new Error(`menu data needs at least ${CHOICE_COUNT} usable items.`);
+  }
+
+  return normalizedItems;
 }
 
 function loadEmbeddedMenuItems() {
   if (!Array.isArray(window.BENTO_MENU_ITEMS)) {
-    throw new Error("embedded menu data is not available.");
+    return [];
   }
 
-  // 配列を複製して、今後アプリ側で加工しても元データを壊さないようにする。
   return window.BENTO_MENU_ITEMS.map((item) => ({ ...item }));
+}
+
+function isUsableMenu(menuItems) {
+  return Array.isArray(menuItems) && menuItems.filter(normalizeMenuItem).length >= CHOICE_COUNT;
+}
+
+function normalizeMenuItem(item) {
+  if (!item || typeof item !== "object") {
+    return null;
+  }
+
+  const voices = Array.isArray(item.voices) ? item.voices.filter(Boolean) : [];
+
+  if (!item.id || !item.name || !item.image || voices.length === 0) {
+    return null;
+  }
+
+  return {
+    ...item,
+    name: cleanDisplayName(item.name, item.id),
+    category: Object.keys(CATEGORY_SHARES).includes(item.category) ? item.category : "bento",
+    is_new: item.is_new === true,
+    voices
+  };
+}
+
+function cleanDisplayName(name, itemId) {
+  const text = String(name).trim();
+  const looksBroken = /[\u7e3a\u7e67\u87a2\u8b41\u8c55\u9a65\ufffd]/.test(text);
+
+  if (!text || looksBroken) {
+    return itemId.replace(/^hm_/, "\u5546\u54c1 ");
+  }
+
+  return text;
 }
 
 function startNewQuestion(options = {}) {
@@ -99,12 +190,11 @@ function startNewQuestion(options = {}) {
 }
 
 function createRandomQuestion(menuItems) {
-  if (menuItems.length < CHOICE_COUNT) {
-    throw new Error(`商品データは${CHOICE_COUNT}件以上必要です。`);
-  }
-
   const answer = pickWeightedAnswer(menuItems);
-  const wrongChoices = shuffleArray(menuItems.filter((item) => item.id !== answer.id))
+  const otherItems = menuItems.filter((item) => item.id !== answer.id);
+  const sameCategory = otherItems.filter((item) => item.category === answer.category);
+  const otherCategories = otherItems.filter((item) => item.category !== answer.category);
+  const wrongChoices = [...shuffleArray(sameCategory), ...shuffleArray(otherCategories)]
     .slice(0, CHOICE_COUNT - 1);
 
   return {
@@ -119,10 +209,10 @@ function prepareAudio(answerItem) {
   appState.audio = new Audio(audioSource);
   appState.audio.preload = "auto";
 
-  appState.audio.addEventListener("play", () => setAudioStatus("再生中..."));
+  appState.audio.addEventListener("play", () => setAudioStatus("\u518d\u751f\u4e2d..."));
   appState.audio.addEventListener("ended", () => setAudioStatus(CACHE_READY_MESSAGE));
   appState.audio.addEventListener("error", () => {
-    setAudioStatus("音声を再生できません。sounds/ の音声ファイルを確認してください。");
+    setAudioStatus("\u97f3\u58f0\u3092\u518d\u751f\u3067\u304d\u307e\u305b\u3093\u3002sounds/ \u306e\u97f3\u58f0\u30d5\u30a1\u30a4\u30eb\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002");
   });
 }
 
@@ -136,7 +226,7 @@ async function playCurrentAudio() {
     appState.audio.currentTime = 0;
     await appState.audio.play();
   } catch (error) {
-    setAudioStatus("iPhoneではボタンをもう一度押すと再生できる場合があります。");
+    setAudioStatus("\u518d\u751f\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u30dc\u30bf\u30f3\u3092\u62bc\u3057\u3066\u304f\u3060\u3055\u3044\u3002");
     console.error(error);
   }
 }
@@ -180,6 +270,7 @@ function handleChoice(selectedItem, selectedButton) {
   const isCorrect = selectedItem.id === appState.currentQuestion.answer.id;
 
   selectedButton.classList.add(isCorrect ? "correct" : "incorrect");
+  recordSessionResult(isCorrect);
 
   if (isCorrect) {
     recordAnswerResult(appState.currentQuestion.answer.id, true);
@@ -198,21 +289,41 @@ function handleChoice(selectedItem, selectedButton) {
   playCurrentAudio();
 }
 
+function recordSessionResult(isCorrect) {
+  appState.session.total += 1;
+
+  if (isCorrect) {
+    appState.session.correct += 1;
+  }
+
+  renderSessionScore();
+}
+
+function renderSessionScore() {
+  if (!elements.sessionScore || !elements.accuracyScore) {
+    return;
+  }
+
+  const { correct, total } = appState.session;
+  const accuracy = total > 0 ? Math.round((correct / total) * 100) : null;
+  elements.sessionScore.textContent = `\u6b63\u89e3 ${correct} / ${total}`;
+  elements.accuracyScore.textContent = `\u6b63\u7b54\u7387 ${accuracy === null ? "--" : accuracy}%`;
+}
+
 function disableChoices() {
-  const choiceButtons = elements.choices.querySelectorAll(".choice-card");
-  choiceButtons.forEach((button) => {
+  elements.choices.querySelectorAll(".choice-card").forEach((button) => {
     button.disabled = true;
   });
 }
 
 function showCorrectResult() {
   elements.nextButton.hidden = true;
-  setAudioStatus("正解です。次の問題へ進みます。");
+  setAudioStatus("\u6b63\u89e3\u3067\u3059\u3002\u6b21\u306e\u554f\u984c\u3078\u9032\u307f\u307e\u3059\u3002");
 }
 
 function showIncorrectResult() {
   elements.nextButton.hidden = true;
-  setAudioStatus("不正解です。音声をもう一度再生します。");
+  setAudioStatus("\u4e0d\u6b63\u89e3\u3067\u3059\u3002\u3082\u3046\u4e00\u5ea6\u805e\u3044\u3066\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002");
 }
 
 function setAudioStatus(message) {
@@ -242,14 +353,32 @@ function pickRandomItem(items) {
 }
 
 function pickWeightedAnswer(menuItems) {
-  const weightedItems = menuItems.map((item) => ({
+  const availableCategories = Object.entries(CATEGORY_SHARES)
+    .filter(([category]) => menuItems.some((item) => item.category === category))
+    .map(([category, weight]) => ({ item: category, weight }));
+  const category = pickByWeight(availableCategories);
+  let candidates = menuItems.filter((item) => item.category === category);
+
+  if (category === "bento") {
+    const newItems = candidates.filter((item) => item.is_new);
+    const regularItems = candidates.filter((item) => !item.is_new);
+
+    if (newItems.length && regularItems.length) {
+      candidates = Math.random() < NEW_BENTO_SHARE ? newItems : regularItems;
+    }
+  }
+
+  return pickByWeight(candidates.map((item) => ({
     item,
     weight: calculateQuestionWeight(item.id)
-  }));
-  const totalWeight = weightedItems.reduce((sum, entry) => sum + entry.weight, 0);
+  })));
+}
+
+function pickByWeight(entries) {
+  const totalWeight = entries.reduce((sum, entry) => sum + entry.weight, 0);
   let randomPoint = Math.random() * totalWeight;
 
-  for (const entry of weightedItems) {
+  for (const entry of entries) {
     randomPoint -= entry.weight;
 
     if (randomPoint <= 0) {
@@ -257,7 +386,7 @@ function pickWeightedAnswer(menuItems) {
     }
   }
 
-  return pickRandomItem(menuItems);
+  return entries[entries.length - 1].item;
 }
 
 function calculateQuestionWeight(itemId) {
@@ -328,7 +457,7 @@ function createFallbackImage(label) {
 }
 
 function escapeSvgText(text) {
-  return text
+  return String(text)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -337,12 +466,12 @@ function escapeSvgText(text) {
 
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) {
-    updateOfflineStatus("このブラウザではオフライン保存を使えません。");
+    updateOfflineStatus("\u3053\u306e\u30d6\u30e9\u30a6\u30b6\u3067\u306f\u30aa\u30d5\u30e9\u30a4\u30f3\u4fdd\u5b58\u3092\u4f7f\u3048\u307e\u305b\u3093\u3002");
     return;
   }
 
   if (!["http:", "https:"].includes(window.location.protocol)) {
-    updateOfflineStatus("直接起動中です。Macではこのまま使えます。");
+    updateOfflineStatus("\u76f4\u63a5\u8d77\u52d5\u4e2d\u3067\u3059\u3002\u3053\u306e\u307e\u307e\u7df4\u7fd2\u3067\u304d\u307e\u3059\u3002");
     return;
   }
 
@@ -351,19 +480,17 @@ function registerServiceWorker() {
       .register("service-worker.js")
       .then(() => navigator.serviceWorker.ready)
       .then(() => {
-        updateOfflineStatus("ホーム画面に追加するとPCなしで使えます。");
+        updateOfflineStatus("\u30db\u30fc\u30e0\u753b\u9762\u306b\u8ffd\u52a0\u3059\u308b\u3068\u3001\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u3082\u4f7f\u3048\u307e\u3059\u3002");
       })
       .catch((error) => {
-        updateOfflineStatus("オフライン保存の準備に失敗しました。通信環境を確認してください。");
+        updateOfflineStatus("\u30aa\u30d5\u30e9\u30a4\u30f3\u4fdd\u5b58\u306e\u6e96\u5099\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u901a\u4fe1\u74b0\u5883\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002");
         console.error("service worker registration failed", error);
       });
   });
 }
 
 function updateOfflineStatus(message) {
-  if (!elements.offlineStatus) {
-    return;
+  if (elements.offlineStatus) {
+    elements.offlineStatus.textContent = message;
   }
-
-  elements.offlineStatus.textContent = message;
 }
