@@ -57,7 +57,7 @@ button {
 
 h1 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 0.9rem;
   line-height: 1.25;
 }
 
@@ -115,6 +115,18 @@ h1 {
   background: #fff6ef;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .play-button {
   width: 100%;
   min-height: 58px;
@@ -160,9 +172,9 @@ h1 {
 
 .choice-card {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   align-items: center;
-  min-height: 104px;
+  min-height: 156px;
   padding: 10px;
   border: 2px solid transparent;
   border-radius: 8px;
@@ -195,13 +207,13 @@ h1 {
 .choice-image-wrap {
   position: relative;
   display: block;
-  width: 88px;
-  height: 88px;
+  width: 140px;
+  height: 140px;
 }
 
 .choice-image {
-  width: 88px;
-  height: 88px;
+  width: 140px;
+  height: 140px;
   border-radius: 8px;
   object-fit: cover;
   background: linear-gradient(135deg, #f8d980, #fff1c9);
@@ -237,6 +249,8 @@ h1 {
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.4;
+  max-height: 2.8em;
+  overflow: hidden;
   overflow-wrap: anywhere;
   word-break: normal;
 }
@@ -274,14 +288,14 @@ h1 {
   }
 
   .choice-card {
-    grid-template-columns: 76px minmax(0, 1fr);
-    min-height: 92px;
+    grid-template-columns: 116px minmax(0, 1fr);
+    min-height: 128px;
   }
 
   .choice-image,
   .choice-image-wrap {
-    width: 66px;
-    height: 66px;
+    width: 108px;
+    height: 108px;
   }
 
   .choice-card.correct .choice-image-wrap::after {
