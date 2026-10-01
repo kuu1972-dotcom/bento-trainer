@@ -1,4 +1,4 @@
-const CACHE_NAME = "bento-trainer-v24";
+const CACHE_NAME = "bento-trainer-v25";
 
 const CACHE_FILES = [
   "./",
@@ -510,7 +510,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   const requestUrl = new URL(event.request.url);
-  const usesNetworkFirst = NETWORK_FIRST_EXTENSIONS.some((extension) =>
+  const usesNetworkFirst = event.request.mode === "navigate" || NETWORK_FIRST_EXTENSIONS.some((extension) =>
     requestUrl.pathname.endsWith(extension)
   );
 

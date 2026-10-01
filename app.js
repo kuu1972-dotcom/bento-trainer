@@ -1,4 +1,4 @@
-const APP_VERSION = "24";
+const APP_VERSION = "25";
 const MENU_DATA_PATH = `data/menu.json?v=${APP_VERSION}`;
 const CACHE_READY_MESSAGE = "\u97f3\u58f0\u3092\u805e\u3044\u3066\u5546\u54c1\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002";
 const CHOICE_COUNT = 3;
@@ -509,7 +509,7 @@ function registerServiceWorker() {
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("service-worker.js")
+      .register("service-worker.js", { updateViaCache: "none" })
       .then(() => navigator.serviceWorker.ready)
       .then(() => {
         updateOfflineStatus("\u30db\u30fc\u30e0\u753b\u9762\u306b\u8ffd\u52a0\u3059\u308b\u3068\u3001\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u3082\u4f7f\u3048\u307e\u3059\u3002");
